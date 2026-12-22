@@ -96,13 +96,12 @@ footer{text-align:center;padding:20px;color:#9b8d92;font-size:11px}
 <section class="panel" data-step="8"><h2>♨️ 8. 시즈오카·후지산 숙박</h2><div class="note"><b>숙소에서 쉬어도 괜찮습니다!</b><p>힘든 일정에는 숙소에서 자유롭게 휴식할 수 있습니다. 다른 일행이 관광하는 동안 숙소에 머물러도 괜찮고, 원한다면 주변 온천이나 관광지를 개별 방문할 수도 있습니다. 주변 정보는 숙소 선정 후 안내합니다.</p></div><h3>희망 숙박 형태</h3><label class="choice"><input type="radio" name="stay_type" value="료칸 2박" required>료칸 2박 (동일 료칸 연박)</label><label class="choice"><input type="radio" name="stay_type" value="료칸1박+호텔1박">료칸 1박 + 호텔 1박</label><label class="choice"><input type="radio" name="stay_type" value="기타">기타</label><label>기타 의견</label><textarea name="stay_other"></textarea><h3>숙소에서 중요한 요소 (복수 선택)</h3><div id="features"></div>
 <h3>🍱 료칸에서 즐기는 가이세키</h3><img class="photo" src="images/kaiseki.jpg" alt="일본 료칸 가이세키 코스 요리" onerror="this.outerHTML='<div class=&quot;photo-placeholder&quot;>🍱<br>가이세키 사진을<br>images/kaiseki.jpg 로 업로드</div>'"><p><b>료칸에서 보내는 저녁도 여행의 하이라이트!</b></p><p>가이세키는 계절과 지역의 식재료를 살려 여러 요리를 순서대로 즐기는 일본식 코스 요리입니다. 작은 그릇마다 제철 재료와 요리사의 정성이 담겨 있어요.</p><div class="food-grid"><div class="food-item"><b>🌸 전채</b><br>제철 채소와 해산물로 시작하는 작은 요리</div><div class="food-item"><b>🐟 회</b><br>신선한 생선과 해산물</div><div class="food-item"><b>🔥 구이</b><br>생선이나 고기의 풍미를 살린 요리</div><div class="food-item"><b>🍲 조림·찜</b><br>따뜻하고 부드러운 계절 요리</div><div class="food-item"><b>🍚 식사</b><br>밥, 국, 절임 반찬</div><div class="food-item"><b>🍓 디저트</b><br>과일이나 계절 디저트</div></div><p class="muted">료칸마다 메뉴와 제공 순서는 다르며, 계절과 지역에 따라 음식이 달라집니다.</p><div class="note"><b>이번 여행의 식사 계획</b><p>예약할 료칸은 조식과 석식 가이세키가 포함된 곳으로 알아볼 예정입니다. 저녁은 료칸에서 즐기는 것이 기본 일정이므로 외부 식당에서 저녁을 먹는 일정은 고려하지 않습니다.</p></div>
 <h3>숙박 예산 (1인 기준, 식사 포함)</h3><label>1박 기준 상한</label><select name="budget_night"><option value="">선택해주세요</option><option>20만원</option><option>30만원</option><option>40만원</option><option>50만원</option><option>60만원</option></select><label>2박 전체 상한</label><select name="budget_total"><option value="">선택해주세요</option><option>20만원</option><option>30만원</option><option>40만원</option><option>50만원</option><option>60만원</option><option>80만원</option><option>100만원</option><option>120만원</option></select><h3>객실 형태</h3><label class="choice"><input type="radio" name="room" value="침대 있는 서양식">침대 있는 서양식</label><label class="choice"><input type="radio" name="room" value="다다미 일본식">다다미 일본식</label><label class="choice"><input type="radio" name="room" value="상관없음">상관없음</label><h3>온천 선호</h3><label class="choice"><input type="radio" name="bath" value="대욕장">대욕장 가능</label><label class="choice"><input type="radio" name="bath" value="객실 전용 노천탕">객실 전용 노천탕 선호</label><label class="choice"><input type="radio" name="bath" value="둘 다">둘 다</label><label class="choice"><input type="radio" name="bath" value="관심 없음">관심 없음</label><h3>걷기와 일정 강도</h3><label class="choice"><input type="radio" name="pace" value="많이 걷기 가능">많이 걷기 가능</label><label class="choice"><input type="radio" name="pace" value="중간 휴식 필요">중간 휴식 필요</label><label class="choice"><input type="radio" name="pace" value="숙소 휴식 중요">숙소에서 쉬는 시간이 중요</label><label class="choice"><input type="radio" name="pace" value="개별 휴식">힘든 일정은 개별 휴식</label><label>음식 주의사항 (알레르기·못 먹는 음식 등)</label><textarea name="food" placeholder="식사 준비에 필요한 내용만 적어주세요."></textarea><label>시즈오카에서 가고 싶은 곳</label><textarea name="shizuoka_places"></textarea></section>
-<section class="panel" data-step="9"><h2>💌 9. 마지막 의견 및 제출</h2><label>여행 준비에 참고할 추가 의견</label><textarea name="final_comment"></textarea><div class="note"><b>제출 전 확인</b><p>작성한 의견을 참고해 총괄자가 최종 일정을 결정합니다. 모든 희망 사항이 반영되는 것은 아닙니다.</p></div><h3>응답 내용 확인</h3><div class="review" id="review"></div><label class="choice"><input type="checkbox" id="confirm" required>작성한 내용이 맞는지 확인했습니다.</label><button type="submit" class="next" style="width:100%">설문 제출하기 🐾</button><p class="muted">현재 버전은 화면 테스트용입니다. Google Sheets 저장 기능은 아직 연결되지 않았습니다.</p></section>
+<section class="panel" data-step="9"><h2>💌 9. 마지막 의견 및 제출</h2><label>여행 준비에 참고할 추가 의견</label><textarea name="final_comment"></textarea><div class="note"><b>제출 전 확인</b><p>작성한 의견을 참고해 총괄자가 최종 일정을 결정합니다. 모든 희망 사항이 반영되는 것은 아닙니다.</p></div><h3>응답 내용 확인</h3><div class="review" id="review"></div><label class="choice"><input type="checkbox" id="confirm" required>작성한 내용이 맞는지 확인했습니다.</label><button type="submit" class="next" style="width:100%">설문 제출하기 🐾</button><p class="muted" id="submitStatus">제출하면 응답이 Google 스프레드시트로 전송됩니다.</p></section>
 </form>
 <section class="panel end" id="ending"><div class="big">🐱😎</div><h2>설문 완료! 모두 수고하셨습니다!!</h2><div class="note"><h2>그런데 말입니다…</h2><h2>이제부터는 총괄자 마음대로 갑니다!!</h2><p>여러분의 소중한 의견은 잘 받았습니다.</p><p>하지만 모든 의견이 반영된다는 보장은 없습니다.</p></div><h2>일본에서 만나요! 🇯🇵</h2></section>
 <div class="nav" id="nav" hidden><button type="button" class="prev" id="prev">← 이전</button><button type="button" class="next" id="next">다음 →</button></div>
 </main><footer>2027 JAPAN TRAVEL · Travel Diary 🌸</footer>
 <script>
-const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbz_kMuNkZf_YfrZSPzxeeWyPjMB-hivbhWiHh9DVozaSmWMy3-FhcSguo0bvUZHzt-r/exec';
 const form=document.getElementById('survey');
 const panels=[...document.querySelectorAll('[data-step]')];
 const labels=['정보','기간','개별','관심','디즈니','파크','DPA','숙박','마무리'];
@@ -121,62 +120,79 @@ function goPrev(){if(step===8){const d=form.querySelector('[name=disney]:checked
 document.getElementById('next').addEventListener('click',goNext);document.getElementById('prev').addEventListener('click',goPrev);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function makeReview(){const d=new FormData(form);const items=[['이름',d.get('name')],['기간',d.get('duration')],['개별 일정',d.get('individual')],['디즈니 방문',d.get('disney')],['파크',d.get('disney_park')||'디즈니 페이지 건너뜀'],['DPA 예산',d.get('dpa_budget')||'해당 없음'],['숙박 형태',d.get('stay_type')]];document.getElementById('review').innerHTML=items.map(([k,v])=>`<b>${k}:</b> ${esc(v||'미선택')}<br>`).join('')}
-form.addEventListener('submit',e=>{
+
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_kMuNkZf_YfrZSPzxeeWyPjMB-hivbhWiHh9DVozaSmWMy3-FhcSguo0bvUZHzt-r/exec';
+let isSubmitting = false;
+
+form.addEventListener('submit', function (e) {
   e.preventDefault();
-  if(!validate())return;
+  if (isSubmitting || !validate()) return;
 
-  const submitButton=form.querySelector('button[type="submit"]');
-  submitButton.disabled=true;
-  submitButton.textContent='응답 전송 중…';
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = document.getElementById('submitStatus');
+  isSubmitting = true;
+  submitButton.disabled = true;
+  submitButton.textContent = '응답 전송 중…';
+  status.textContent = '응답을 전송하고 있습니다. 잠시만 기다려 주세요.';
 
-  const fd=new FormData(form);
-  const data={};
-  for(const [key,value] of fd.entries()){
-    if(key==='regions'||key==='features'){
-      if(!Array.isArray(data[key]))data[key]=[];
+  const data = {};
+  const fd = new FormData(form);
+  for (const [key, value] of fd.entries()) {
+    if (key === 'regions' || key === 'features') {
+      if (!data[key]) data[key] = [];
       data[key].push(value);
-    }else{
-      data[key]=value;
+    } else if (key !== 'confirm') {
+      data[key] = value;
     }
   }
 
-  const iframe=document.createElement('iframe');
-  iframe.name='surveySubmitFrame';
-  iframe.style.display='none';
-  document.body.appendChild(iframe);
+  // Apps Script doPost(e)는 e.parameter.payload를 읽습니다.
+  const frame = document.createElement('iframe');
+  frame.name = 'japanTravelSubmitFrame';
+  frame.title = '설문 응답 전송';
+  frame.style.display = 'none';
 
-  const postForm=document.createElement('form');
-  postForm.method='POST';
-  postForm.action=APPS_SCRIPT_URL;
-  postForm.target='surveySubmitFrame';
-  postForm.style.display='none';
+  const sender = document.createElement('form');
+  sender.method = 'POST';
+  sender.action = APPS_SCRIPT_URL;
+  sender.target = frame.name;
+  sender.enctype = 'application/x-www-form-urlencoded';
+  sender.style.display = 'none';
 
-  const payload=document.createElement('input');
-  payload.type='hidden';
-  payload.name='payload';
-  payload.value=JSON.stringify(data);
-  postForm.appendChild(payload);
-  document.body.appendChild(postForm);
+  const payload = document.createElement('input');
+  payload.type = 'hidden';
+  payload.name = 'payload';
+  payload.value = JSON.stringify(data);
+  sender.appendChild(payload);
 
-  let finished=false;
-  const finish=()=>{
-    if(finished)return;
-    finished=true;
-    form.hidden=true;
-    document.getElementById('nav').hidden=true;
-    document.getElementById('progress').hidden=true;
-    document.getElementById('ending').classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
+  document.body.appendChild(frame);
+  document.body.appendChild(sender);
 
-  iframe.addEventListener('load',()=>{
-    if(iframe.dataset.submitted==='yes')finish();
-    else iframe.dataset.submitted='yes';
+  let responseArrived = false;
+  frame.addEventListener('load', function () {
+    if (responseArrived) return;
+    responseArrived = true;
+    status.textContent = '전송 요청을 보냈습니다. Google 스프레드시트의 응답 탭에서 저장 여부를 확인해 주세요.';
+    submitButton.disabled = false;
+    submitButton.textContent = '다시 제출하기';
+    isSubmitting = false;
+    sender.remove();
+    frame.remove();
   });
-  postForm.submit();
 
-  // Apps Script 응답 페이지 로딩이 지연되는 경우에도 제출 요청은 이미 전송됨.
-  setTimeout(finish,8000);
+  sender.submit();
+
+  // 응답 페이지 로드 이벤트가 오지 않는 환경에서는 성공으로 표시하지 않습니다.
+  window.setTimeout(function () {
+    if (responseArrived) return;
+    status.textContent = '전송 결과를 확인하지 못했습니다. 응답 탭을 확인하고, 기록이 없다면 다시 제출해 주세요.';
+    submitButton.disabled = false;
+    submitButton.textContent = '다시 제출하기';
+    isSubmitting = false;
+    sender.remove();
+    frame.remove();
+  }, 15000);
 });
+
 </script>
 </body></html>
