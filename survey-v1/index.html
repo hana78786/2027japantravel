@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 일본 여행 설문</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff9f4;color:#403b39;
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;
+ line-height:1.65;
+}
+header{
+ background:#f5d9d2;padding:30px 22px 25px;
+ text-align:center;border-radius:0 0 28px 28px;
+}
+header .emoji{font-size:48px}
+header h1{font-size:25px;margin:5px 0}
+header p{margin:4px 0;font-size:14px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{
+ background:white;border:1px solid #f0e1dc;
+ border-radius:18px;padding:20px;margin:15px 0;
+ box-shadow:0 3px 12px #00000008;
+}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:16px;margin:18px 0 8px}
+p{font-size:14px}
+.notice{
+ background:#fff0e8;border:2px dashed #e8a58f;
+ border-radius:15px;padding:18px;margin:18px 0;
+}
+.notice strong{color:#c45f49}
+label{display:block;font-size:14px;margin:12px 0 5px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #d9d1ce;
+ border-radius:10px;font-size:15px;background:white;
+}
+textarea{min-height:85px;resize:vertical}
+.option{
+ display:flex;align-items:center;gap:9px;
+ padding:9px 0;font-size:14px;
+}
+.option input{width:auto;accent-color:#d77d68}
+.priority{
+ border:1px solid #eee1dc;border-radius:12px;
+ padding:12px;margin:10px 0;
+}
+.priority select{margin-top:7px}
+button{
+ border:0;border-radius:12px;padding:14px 18px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+.primary{background:#d77d68;color:white;width:100%}
+.secondary{background:#f3e8e3;color:#574b46}
+.hidden{display:none}
+.small{font-size:12px;color:#817873}
+footer{text-align:center;padding:25px;font-size:12px;color:#8b817b}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="emoji">🗻 🐱 ♨️</div>
+ <h1>2027 일본 여행 설문</h1>
+ <p>도쿄 · 시즈오카 · 후지산</p>
+ <p>2027년 2월 19일 ~ 23일 예정</p>
+</header>
+
+<main>
+
+<section id="warning" class="card">
+ <div class="notice">
+  <h2>🚨 잠깐! 여행 전에 꼭 읽어주세요!</h2>
+  <p><strong>이번 여행은 패키지여행이 아닙니다!</strong></p>
+  <p>누군가가 직접 일정 짜고, 숙소 찾고, 교통편 알아보고 준비하는 자유여행입니다.</p>
+  <p>그러니까 설문을 제대로 작성해주세요!</p>
+  <hr>
+  <p>🐱 "나중에 가고 싶은 곳이 생겼어요!"</p>
+  <p>🐱 "이것도 일정에 넣어주세요!"</p>
+  <h2 style="color:#c45f49">안 됩니다!!</h2>
+  <p><strong>설문에 적지 않은 추가 요청은 받지 않습니다.</strong></p>
+  <p>의견은 수집하지만 모든 의견이 반영되는 것은 아닙니다.</p>
+  <p><strong>최종 일정은 총괄자가 결정합니다!</strong></p>
+  <p>제대로 안 쓰면? 그냥 제 마음대로 갑니다!! 😼</p>
+ </div>
+ <button class="primary" onclick="startSurvey()">확인했어요! 설문 시작하기</button>
+</section>
+
+<form id="survey" class="hidden">
+
+<section class="card">
+ <h2>🐾 1. 참가자 정보</h2>
+ <label>본명 (필수)</label>
+ <input name="name" required placeholder="실명을 입력해주세요">
+ <label>대리로 답변하는 경우 대리 답변자 이름</label>
+ <input name="proxy" placeholder="예: 홍길순 대신 홍길동이 작성">
+ <p class="small">여러 사람의 답변을 대신 작성한다면 이름을 모두 적어주세요.</p>
+</section>
+
+<section class="card">
+ <h2>🗓️ 2. 희망 여행 일정</h2>
+ <p>참여 가능한 여행 기간을 선택해주세요.</p>
+ <label class="option"><input type="radio" name="duration" value="3박4일" required> 3박 4일</label>
+ <label class="option"><input type="radio" name="duration" value="4박5일"> 4박 5일</label>
+ <div class="notice">
+  <strong>예정 이동 경로</strong>
+  <p>도쿄 IN → 시즈오카 → 후지산·가와구치코 → 귀국</p>
+  <p>4박 5일 기준 숙소는 총 3곳을 예정하고 있습니다.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🚶 3. 개별 일정 여부</h2>
+ <p>일행과 항상 함께 이동해야 하는 것은 아닙니다.</p>
+ <label class="option"><input type="radio" name="individual" value="함께 이동"> 전체 일정 함께 이동하고 싶어요.</label>
+ <label class="option"><input type="radio" name="individual" value="일부 개별 일정"> 일부 일정은 따로 움직이고 싶어요.</label>
+ <label class="option"><input type="radio" name="individual" value="자유 일정"> 개별 일정 위주로 여행하고 싶어요.</label>
+ <label>개별 일정 희망 날짜 및 내용</label>
+ <textarea name="individual_detail" placeholder="예: 첫날은 따로 움직이고 둘째 날부터 합류하고 싶어요."></textarea>
+</section>
+
+<section class="card">
+ <h2>🎯 4. 가고 싶은 장소와 활동</h2>
+ <p>각 항목의 희망 정도를 선택해주세요.</p>
+ <p class="small">1순위 = 꼭 가고 싶음 / 2순위 = 시간 되면 / 관심 없음 = 일정에 넣지 않아도 됨</p>
+ <div id="interestList"></div>
+ <label>그 외 가고 싶은 장소, 행사, 팝업, 전시</label>
+ <textarea name="other_places" placeholder="지역과 장소 이름을 가능한 한 구체적으로 적어주세요."></textarea>
+ <label>관심 지역</label>
+ <div id="regions"></div>
+</section>
+
+<section class="card">
+ <h2>🏰 5. 디즈니 방문 의향</h2>
+ <p>디즈니랜드 또는 디즈니씨 방문을 희망하나요?</p>
+ <label class="option"><input type="radio" name="disney" value="희망"> 방문하고 싶어요.</label>
+ <label class="option"><input type="radio" name="disney" value="미정"> 아직 잘 모르겠어요.</label>
+ <label class="option"><input type="radio" name="disney" value="불희망"> 방문하지 않아도 괜찮아요.</label>
+ <div class="notice">
+  <strong>디즈니 방문 안내</strong>
+  <p>디즈니랜드는 클래식한 캐릭터와 동화 테마 중심, 디즈니씨는 바다와 모험을 테마로 한 파크입니다.</p>
+  <p>DPA(디즈니 프리미어 액세스)는 인기 어트랙션이나 공연을 유료로 지정된 시간에 이용할 수 있는 서비스입니다.</p>
+  <p>입장권과 DPA는 별도 구매이며 날짜와 상품에 따라 가격이 달라집니다.</p>
+  <p class="small">2027년 운영 및 가격은 추후 공식 홈페이지에서 확인합니다.</p>
+ </div>
+ <label>희망 파크</label>
+ <label class="option"><input type="radio" name="disney_park" value="디즈니랜드"> 디즈니랜드</label>
+ <label class="option"><input type="radio" name="disney_park" value="디즈니씨"> 디즈니씨</label>
+ <label class="option"><input type="radio" name="disney_park" value="상관없음"> 상관없음</label>
+ <label>희망 방문 방식</label>
+ <label class="option"><input type="radio" name="disney_plan" value="첫날 오후"> 첫날 오후 입장</label>
+ <label class="option"><input type="radio" name="disney_plan" value="둘째날 오픈런"> 둘째 날 오픈런</label>
+ <label class="option"><input type="radio" name="disney_plan" value="상관없음"> 상관없음</label>
+</section>
+
+<section class="card">
+ <h2>♨️ 6. 시즈오카와 후지산 숙박</h2>
+ <div class="notice">
+  <strong>숙소에서 쉬어도 괜찮습니다!</strong>
+  <p>힘든 일정이 있으면 숙소에서 자유롭게 휴식할 수 있습니다.</p>
+  <p>다른 일행이 관광하는 동안 숙소에 머물러도 괜찮습니다.</p>
+  <p>원한다면 도보로 갈 수 있는 주변 온천이나 관광지를 개별 방문할 수도 있습니다.</p>
+  <p>주변 관광 정보는 숙소 선정 후 안내할 예정입니다.</p>
+ </div>
+
+ <h3>희망 숙박 형태</h3>
+ <label class="option"><input type="radio" name="stay_type" value="료칸 2박"> 료칸 2박 (같은 료칸 연박)</label>
+ <label class="option"><input type="radio" name="stay_type" value="료칸1박+호텔1박"> 료칸 1박 + 호텔 1박</label>
+ <label class="option"><input type="radio" name="stay_type" value="기타"> 기타</label>
+ <label>기타 의견</label>
+ <textarea name="stay_other"></textarea>
+
+ <h3>숙소에서 중요한 요소 (복수 선택)</h3>
+ <div id="stayFeatures"></div>
+
+ <div class="notice">
+  <strong>🍱 료칸 식사 안내</strong>
+  <p>이번 여행에서 예약하는 료칸은 조식과 석식 가이세키가 포함된 곳으로 알아볼 예정입니다.</p>
+  <p>조식은 밥, 생선구이, 계란, 된장국 등 일본식 아침 식사입니다.</p>
+  <p>가이세키는 계절 식재료로 구성된 전채, 회, 구이, 조림 등의 코스 요리입니다.</p>
+  <p><strong>저녁 식사까지 료칸에서 즐기는 것이 기본 일정이므로 외부 식당에서 저녁을 먹는 일정은 고려하지 않습니다.</strong></p>
+ </div>
+
+ <h3>숙박 예산 (1인 기준, 식사 포함)</h3>
+ <label>1박 기준 숙박비 상한</label>
+ <select name="budget_night">
+  <option value="">선택해주세요</option>
+  <option>20만원</option><option>30만원</option>
+  <option>40만원</option><option>50만원</option><option>60만원</option>
+ </select>
+ <label>2박 전체 숙박비 상한</label>
+ <select name="budget_total">
+  <option value="">선택해주세요</option>
+  <option>20만원</option><option>30만원</option>
+  <option>40만원</option><option>50만원</option>
+  <option>60만원</option><option>80만원</option>
+  <option>100만원</option><option>120만원</option>
+ </select>
+
+ <h3>객실 형태</h3>
+ <label class="option"><input type="radio" name="room" value="침대 있는 서양식"> 침대가 있는 서양식 객실</label>
+ <label class="option"><input type="radio" name="room" value="다다미 일본식"> 다다미 일본식 객실</label>
+ <label class="option"><input type="radio" name="room" value="상관없음"> 상관없음</label>
+
+ <h3>온천 이용 선호</h3>
+ <label class="option"><input type="radio" name="bath" value="대욕장"> 대욕장 가능</label>
+ <label class="option"><input type="radio" name="bath" value="객실 전용 노천탕"> 객실 전용 노천탕 선호</label>
+ <label class="option"><input type="radio" name="bath" value="둘 다"> 둘 다 좋음</label>
+ <label class="option"><input type="radio" name="bath" value="관심 없음"> 관심 없음</label>
+
+ <h3>걷기와 일정 강도</h3>
+ <label class="option"><input type="radio" name="pace" value="많이 걷기 가능"> 많이 걷는 일정도 가능</label>
+ <label class="option"><input type="radio" name="pace" value="중간 휴식 필요"> 중간중간 휴식 필요</label>
+ <label class="option"><input type="radio" name="pace" value="숙소 휴식 중요"> 숙소에서 쉬는 시간이 중요</label>
+ <label class="option"><input type="radio" name="pace" value="개별 휴식"> 힘든 일정은 개별 휴식 희망</label>
+
+ <label>음식 관련 주의사항 (알레르기, 못 먹는 음식 등)</label>
+ <textarea name="food" placeholder="식사 준비에 필요한 내용만 적어주세요. 특별한 제한이 없다면 '없음'이라고 적어주세요."></textarea>
+
+ <label>시즈오카에서 가고 싶은 곳</label>
+ <textarea name="shizuoka_places" placeholder="아직 모른다면 비워두셔도 됩니다."></textarea>
+</section>
+
+<section class="card">
+ <h2>💌 7. 마지막 의견</h2>
+ <label>여행 준비에 참고할 추가 의견</label>
+ <textarea name="final_comment"></textarea>
+ <p class="small">설문에 작성하지 않은 추가 요청은 일정 확정 후 반영하기 어렵습니다.</p>
+</section>
+
+<button type="submit" class="primary">설문 제출하기</button>
+</form>
+
+<section id="ending" class="card hidden" style="text-align:center">
+ <div style="font-size:55px">🐱 🕶️</div>
+ <h2>설문 완료! 모두 수고하셨습니다!!</h2>
+ <p>그런데 말입니다…</p>
+ <h2>이제부터는 총괄자 마음대로 갑니다!! 😼</h2>
+ <p>여러분의 소중한 의견은 잘 받았습니다.</p>
+ <p>하지만 모든 의견이 반영된다는 보장은 없습니다.</p>
+ <p><strong>수고하셨습니다! 일본에서 만나요! 🇯🇵</strong></p>
+</section>
+
+</main>
+<footer>2027 JAPAN TRAVEL · 함께 떠나는 일본 여행</footer>
+
+<script>
+const interests=[
+"치이카와 파크","치이카와 라멘집","애니메이션·캐릭터 쇼핑",
+"일반 쇼핑","일본 음식·맛집","일반 관광",
+"온천·휴식","축제·이벤트·팝업·전시"
+];
+document.getElementById("interestList").innerHTML=interests.map((x,i)=>`
+<div class="priority">
+<strong>${x}</strong>
+<select name="interest_${i}">
+<option value="관심 없음">관심 없음</option>
+<option value="1순위">꼭 가고 싶음 (1순위)</option>
+<option value="2순위">시간 되면 가고 싶음 (2순위)</option>
+</select></div>`).join("");
+
+const regions=["도쿄","시즈오카","후지산·가와구치코","기타 이동 경로","지역 상관없음"];
+document.getElementById("regions").innerHTML=regions.map(x=>`
+<label class="option"><input type="checkbox" name="regions" value="${x}">${x}</label>`).join("");
+
+const features=["온천·대욕장","객실 전용 노천탕","식사","후지산 전망","침대가 있는 객실","객실 크기·편의시설","기타"];
+document.getElementById("stayFeatures").innerHTML=features.map(x=>`
+<label class="option"><input type="checkbox" name="features" value="${x}">${x}</label>`).join("");
+
+function startSurvey(){
+ document.getElementById("warning").classList.add("hidden");
+ document.getElementById("survey").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+document.getElementById("survey").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("현재 화면 구성 단계입니다. 응답 저장 기능은 다음 단계에서 연결합니다.");
+});
+</script>
+</body>
+</html>
