@@ -1,462 +1,474 @@
 
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 일본 여행 설문</title>
 <style>
-
-/* ===== PASTEL JAPAN TRAVEL DIARY ===== */
-
-body {
-  background-color:#fffaf3;
-  background-image:
-    radial-gradient(#e8d8ca 0.7px,transparent 0.7px);
-  background-size:12px 12px;
-  color:#554c49;
+*{box-sizing:border-box}
+:root{
+ --pink:#edb5c7;--purple:#b9a6d8;--blue:#a9d4df;
+ --cream:#fffaf3;--ink:#594e55;--rose:#c77996;
 }
-
-header {
-  position:relative;
-  overflow:hidden;
-  min-height:280px;
-  padding:35px 20px;
-  background:linear-gradient(145deg,#f9dce5,#f4e4f3,#dceef5);
-  border-radius:0 0 35px 35px;
-  border-bottom:6px solid #fff;
-  box-shadow:0 5px 18px #b99eaa30;
+body{
+ margin:0;background:#fffaf3;color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;
+ line-height:1.65;
 }
-
-header::before {
-  content:"✿  ✧  🌸  ✧  ✿";
-  position:absolute;
-  top:15px;
-  right:-10px;
-  font-size:25px;
-  opacity:.65;
-  animation:flowerFloat 5s ease-in-out infinite;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ text-align:center;padding:27px 15px 22px;
+ background:linear-gradient(135deg,#f8dce7,#eee4f5,#dceff4);
+ border-radius:0 0 28px 28px;
 }
-
-header::after {
-  content:"✈️  JAPAN TRAVEL DIARY";
-  position:absolute;
-  bottom:15px;
-  padding:5px 15px;
-  background:#ffffffb8;
-  border:1px dashed #c99eaf;
-  border-radius:20px;
-  color:#967b8c;
-  font-size:11px;
-  letter-spacing:2px;
+.logo{font-size:48px;animation:bob 3s infinite}
+header h1{font-size:25px;margin:2px;color:#806b91}
+header p{margin:3px;font-size:13px}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+main{max-width:650px;margin:auto;padding:15px}
+.progress{
+ position:sticky;top:0;z-index:5;
+ background:#fffaf3ed;padding:12px 4px;
+ backdrop-filter:blur(8px);
 }
-
-header .emoji {
-  font-size:58px;
-  animation:diaryFloat 3s ease-in-out infinite;
+.steps{display:flex;justify-content:space-between;gap:3px}
+.step{
+ flex:1;text-align:center;font-size:11px;color:#b8aeb4;
 }
-
-header h1 {
-  color:#806c8e;
-  font-size:28px;
-  text-shadow:2px 2px white;
-  animation:diaryAppear .8s ease both;
+.step span{
+ display:flex;width:27px;height:27px;margin:auto auto 3px;
+ border-radius:50%;background:#e9e2e8;
+ justify-content:center;align-items:center;font-weight:bold;
 }
-
-header p {
-  color:#806d79;
-  font-weight:600;
+.step.active{color:#a46b91;font-weight:bold}
+.step.active span{background:#d9b6d2;color:white;transform:scale(1.15)}
+.step.done span{background:#a9cfc5;color:white}
+.bar{height:5px;background:#eee3e8;border-radius:9px;margin-top:9px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#e9abc1,#b8a9d8);transition:width .4s}
+.page{
+ display:none;background:#fffefb;border:1px solid #eadbd7;
+ border-radius:20px;padding:21px;margin:13px 0;
+ box-shadow:3px 5px 0 #eaded7;
 }
-
-@keyframes diaryFloat {
-  0%,100%{transform:translateY(0) rotate(-3deg)}
-  50%{transform:translateY(-9px) rotate(3deg)}
+.page.active{display:block;animation:pageIn .35s ease}
+@keyframes pageIn{
+ from{opacity:0;transform:translateX(15px)}
+ to{opacity:1;transform:translateX(0)}
 }
-
-@keyframes flowerFloat {
-  0%,100%{transform:translateY(0) rotate(-5deg)}
-  50%{transform:translateY(12px) rotate(8deg)}
+h2{font-size:21px;color:#967b9f;margin:0 0 12px}
+h3{font-size:16px;color:#b17d8d;margin:20px 0 8px}
+p{font-size:14px}
+.small{font-size:12px;color:#8e8589}
+label{display:block;font-size:14px;margin:12px 0 5px}
+input[type=text],textarea,select{
+ width:100%;padding:12px;border:1px solid #e5d8d2;
+ border-radius:11px;background:#fffdfa;color:var(--ink);
 }
-
-@keyframes diaryAppear {
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
+textarea{min-height:85px}
+.choice{
+ display:flex;align-items:center;gap:9px;
+ padding:10px;margin:7px 0;
+ border:1px solid #eee2e6;border-radius:12px;
+ font-size:14px;transition:.2s;
 }
-
-main {
-  position:relative;
-  z-index:1;
+.choice:has(input:checked){background:#faedf3;border-color:#d9aec3}
+.choice input{accent-color:#c77e9e}
+.note{
+ background:#fff3ef;border:1px dashed #e5b7a9;
+ padding:14px;border-radius:13px;margin:14px 0;
 }
-
-.card {
-  position:relative;
-  background:#fffefb;
-  border:1px solid #eadbd7;
-  border-radius:16px 20px 17px 20px;
-  box-shadow:3px 5px 0 #eaded7;
-  margin:23px 0;
-  animation:paperIn .6s ease both;
+.comic{
+ background:#fff0f5;border:3px solid #594e55;
+ border-radius:14px;padding:15px;margin:12px 0;
+ box-shadow:4px 4px 0 #d7a8bd;
+ transform:rotate(-.5deg);
 }
-
-.card::before {
-  content:"";
-  position:absolute;
-  width:65px;
-  height:15px;
-  top:-8px;
-  left:35%;
-  background:#e9cbd4aa;
-  transform:rotate(-3deg);
-  border-radius:2px;
+.comic:nth-child(even){transform:rotate(.5deg);background:#f2edff}
+.comic .face{font-size:42px;text-align:center}
+.comic strong{color:#c45f80}
+.bubble{
+ display:inline-block;background:white;border:2px solid #594e55;
+ border-radius:18px;padding:10px 14px;font-weight:bold;
+ animation:pop .5s both;
 }
-
-@keyframes paperIn {
-  from{opacity:0;transform:translateY(15px) rotate(-1deg)}
-  to{opacity:1;transform:translateY(0) rotate(0)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.btnrow{display:flex;gap:9px;margin-top:20px}
+.btnrow button{flex:1}
+.btn{
+ padding:13px;border:0;border-radius:13px;font-weight:bold;
 }
-
-.card h2 {
-  color:#967b9f;
-  border-bottom:1px dashed #decbd9;
-  padding-bottom:9px;
+.next{background:linear-gradient(100deg,#e9abc1,#b9a6d8);color:white}
+.back{background:#f0e9e9;color:#746970}
+.primary{width:100%;background:linear-gradient(100deg,#e9abc1,#b9a6d8);color:white;padding:15px;border:0;border-radius:13px;font-weight:bold}
+.place{
+ border:1px solid #e9dce3;padding:13px;border-radius:14px;margin:10px 0;
+ background:#fffafd;
 }
-
-.card h3 {
-  color:#b17d8d;
-}
-
-.notice {
-  background:#fff4ee;
-  border:1px dashed #e5b7a9;
-  border-radius:13px;
-  box-shadow:inset 0 0 15px #f9e7df70;
-}
-
-.notice strong {
-  color:#c17e7d;
-}
-
-.option {
-  border:1px solid transparent;
-  border-radius:10px;
-  transition:all .25s ease;
-}
-
-.option:has(input:checked) {
-  background:#f9edf3;
-  border:1px solid #e4bfd1;
-  transform:translateX(3px);
-}
-
-input:focus,select:focus,textarea:focus {
-  outline:2px solid #e8c9dc;
-  border-color:#cba8bd;
-}
-
-input,select,textarea {
-  border-color:#e5d8d2;
-  background:#fffdfa;
-}
-
-.priority {
-  background:#fffafc;
-  border:1px dashed #e8d5df;
-  transition:all .2s ease;
-}
-
-.priority:focus-within {
-  background:#fff1f6;
-  transform:translateY(-2px);
-}
-
-button {
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-
-button:active {
-  transform:scale(.97);
-}
-
-.primary {
-  background:linear-gradient(110deg,#e9aebe,#c9b5df,#a9cedb);
-  color:white;
-  box-shadow:0 5px 12px #c6a8c655;
-  border:2px solid white;
-}
-
-.primary:hover {
-  box-shadow:0 7px 18px #c6a8c688;
-}
-
-#warning {
-  background:#fffdf9;
-  border:2px solid #edcfdb;
-}
-
-#warning .notice {
-  animation:noteAppear .8s ease both;
-}
-
-@keyframes noteAppear {
-  from{opacity:0;transform:rotate(-2deg) scale(.96)}
-  to{opacity:1;transform:rotate(0) scale(1)}
-}
-
-#ending {
-  background:linear-gradient(145deg,#fff4f7,#f5efff,#effaff);
-  border:2px dashed #d9b9d0;
-  text-align:center;
-  animation:diaryAppear .9s ease both;
-}
-
-#ending div {
-  animation:diaryFloat 2.5s ease-in-out infinite;
-}
-
-#ending h2 {
-  color:#bb7d9b;
-}
-
-footer {
-  background:#f5e7e9;
-  border-radius:25px 25px 0 0;
-  color:#927e83;
-  padding:28px 15px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation:none!important;
-    transition:none!important;
-  }
-}
-
-
+.place b{color:#9a7596}
+.price{font-size:21px;color:#bd7597;font-weight:bold}
+.review{background:#f8f1f6;padding:13px;border-radius:12px;margin:10px 0;font-size:14px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#9b8d92;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="emoji">🗻 🐱 ♨️</div>
+ <div class="logo">🗻🌸🐱</div>
  <h1>2027 일본 여행 설문</h1>
  <p>도쿄 · 시즈오카 · 후지산</p>
- <p>2027년 2월 19일 ~ 23일 예정</p>
+ <p>2027.02.19 — 02.23 예정</p>
 </header>
 
 <main>
+<div class="progress hidden" id="progress">
+ <div class="steps" id="steps"></div>
+ <div class="bar"><div id="bar"></div></div>
+</div>
 
-<section id="warning" class="card">
- <div class="notice">
-  <h2>🚨 잠깐! 여행 전에 꼭 읽어주세요!</h2>
-  <p><strong>이번 여행은 패키지여행이 아닙니다!</strong></p>
-  <p>누군가가 직접 일정 짜고, 숙소 찾고, 교통편 알아보고 준비하는 자유여행입니다.</p>
-  <p>그러니까 설문을 제대로 작성해주세요!</p>
-  <hr>
-  <p>🐱 "나중에 가고 싶은 곳이 생겼어요!"</p>
-  <p>🐱 "이것도 일정에 넣어주세요!"</p>
-  <h2 style="color:#c45f49">안 됩니다!!</h2>
-  <p><strong>설문에 적지 않은 추가 요청은 받지 않습니다.</strong></p>
+<!-- 0 경고 -->
+<section class="page active" data-page="0">
+ <h2>🚨 여행 출발 전 필독!</h2>
+ <div class="comic">
+  <div class="face">🐱💦</div>
+  <div class="bubble">잠깐!! 여행 전에 확인할 게 있어요!</div>
+  <p>이번 여행은 <strong>패키지여행이 아닙니다!</strong></p>
+ </div>
+ <div class="comic">
+  <div class="face">🐱📋</div>
+  <p>누군가가 직접 일정을 짜고, 숙소를 찾고, 교통편을 알아보고 준비하는 자유여행입니다!</p>
+ </div>
+ <div class="comic">
+  <div class="face">🐱❗</div>
+  <p><strong>설문에 적지 않은 추가 요청은 받지 않습니다!</strong></p>
+  <p>나중에 "나도 거기 가고 싶었는데!"</p>
+  <p>"이것도 일정에 넣어주면 안 돼?"</p>
+  <h2 style="text-align:center;color:#d05e83">안 됩니다!!!</h2>
+ </div>
+ <div class="comic">
+  <div class="face">🐱😼</div>
   <p>의견은 수집하지만 모든 의견이 반영되는 것은 아닙니다.</p>
   <p><strong>최종 일정은 총괄자가 결정합니다!</strong></p>
-  <p>제대로 안 쓰면? 그냥 제 마음대로 갑니다!! 😼</p>
+  <p>제대로 안 쓰면? 그냥 제 마음대로 갑니다!!</p>
  </div>
- <button class="primary" onclick="startSurvey()">확인했어요! 설문 시작하기</button>
+ <button class="primary" onclick="start()">확인했어요! 설문 시작하기 🐾</button>
 </section>
 
-<form id="survey" class="hidden">
+<form id="survey">
 
-<section class="card">
+<!-- 1 참가자 -->
+<section class="page" data-page="1">
  <h2>🐾 1. 참가자 정보</h2>
+ <p>누가 작성했는지 정확하게 알려주세요.</p>
  <label>본명 (필수)</label>
- <input name="name" required placeholder="실명을 입력해주세요">
- <label>대리로 답변하는 경우 대리 답변자 이름</label>
- <input name="proxy" placeholder="예: 홍길순 대신 홍길동이 작성">
- <p class="small">여러 사람의 답변을 대신 작성한다면 이름을 모두 적어주세요.</p>
+ <input type="text" name="name" required placeholder="실명을 입력해주세요">
+ <label>대리 답변자 이름</label>
+ <input type="text" name="proxy" placeholder="대리 작성한 경우 이름 입력">
+ <p class="small">여러 명의 답변을 대신 작성한다면 해당 이름을 모두 적어주세요.</p>
 </section>
 
-<section class="card">
+<!-- 2 일정 -->
+<section class="page" data-page="2">
  <h2>🗓️ 2. 희망 여행 일정</h2>
  <p>참여 가능한 여행 기간을 선택해주세요.</p>
- <label class="option"><input type="radio" name="duration" value="3박4일" required> 3박 4일</label>
- <label class="option"><input type="radio" name="duration" value="4박5일"> 4박 5일</label>
- <div class="notice">
-  <strong>예정 이동 경로</strong>
+ <label class="choice"><input type="radio" name="duration" value="3박4일" required> 3박 4일</label>
+ <label class="choice"><input type="radio" name="duration" value="4박5일"> 4박 5일</label>
+ <div class="note">
+  <b>예정 이동 경로</b>
   <p>도쿄 IN → 시즈오카 → 후지산·가와구치코 → 귀국</p>
-  <p>4박 5일 기준 숙소는 총 3곳을 예정하고 있습니다.</p>
+  <p>4박 5일 기준 숙소 3곳 예정입니다.</p>
  </div>
 </section>
 
-<section class="card">
+<!-- 3 개별 -->
+<section class="page" data-page="3">
  <h2>🚶 3. 개별 일정 여부</h2>
- <p>일행과 항상 함께 이동해야 하는 것은 아닙니다.</p>
- <label class="option"><input type="radio" name="individual" value="함께 이동"> 전체 일정 함께 이동하고 싶어요.</label>
- <label class="option"><input type="radio" name="individual" value="일부 개별 일정"> 일부 일정은 따로 움직이고 싶어요.</label>
- <label class="option"><input type="radio" name="individual" value="자유 일정"> 개별 일정 위주로 여행하고 싶어요.</label>
- <label>개별 일정 희망 날짜 및 내용</label>
+ <p>항상 모든 일행이 함께 이동해야 하는 것은 아닙니다.</p>
+ <label class="choice"><input type="radio" name="individual" value="전체 함께 이동" required> 전체 일정 함께 이동하고 싶어요.</label>
+ <label class="choice"><input type="radio" name="individual" value="일부 개별 일정"> 일부 일정은 따로 움직이고 싶어요.</label>
+ <label class="choice"><input type="radio" name="individual" value="개별 일정 위주"> 개별 일정 위주로 여행하고 싶어요.</label>
+ <label>희망 날짜와 상세 내용</label>
  <textarea name="individual_detail" placeholder="예: 첫날은 따로 움직이고 둘째 날부터 합류하고 싶어요."></textarea>
 </section>
 
-<section class="card">
- <h2>🎯 4. 가고 싶은 장소와 활동</h2>
- <p>각 항목의 희망 정도를 선택해주세요.</p>
- <p class="small">1순위 = 꼭 가고 싶음 / 2순위 = 시간 되면 / 관심 없음 = 일정에 넣지 않아도 됨</p>
+<!-- 4 관심 -->
+<section class="page" data-page="4">
+ <h2>🎯 4. 관심 장소와 활동</h2>
+ <p>각 항목의 우선순위를 선택해주세요.</p>
+ <p class="small">꼭 가고 싶음 / 시간 되면 / 관심 없음</p>
  <div id="interestList"></div>
  <label>그 외 가고 싶은 장소, 행사, 팝업, 전시</label>
- <textarea name="other_places" placeholder="지역과 장소 이름을 가능한 한 구체적으로 적어주세요."></textarea>
- <label>관심 지역</label>
+ <textarea name="other_places" placeholder="지역과 장소 이름을 구체적으로 적어주세요."></textarea>
+ <h3>관심 지역 (복수 선택)</h3>
  <div id="regions"></div>
 </section>
 
-<section class="card">
+<!-- 5 디즈니 여부 -->
+<section class="page" data-page="5">
  <h2>🏰 5. 디즈니 방문 의향</h2>
- <p>디즈니랜드 또는 디즈니씨 방문을 희망하나요?</p>
- <label class="option"><input type="radio" name="disney" value="희망"> 방문하고 싶어요.</label>
- <label class="option"><input type="radio" name="disney" value="미정"> 아직 잘 모르겠어요.</label>
- <label class="option"><input type="radio" name="disney" value="불희망"> 방문하지 않아도 괜찮아요.</label>
- <div class="notice">
-  <strong>디즈니 방문 안내</strong>
-  <p>디즈니랜드는 클래식한 캐릭터와 동화 테마 중심, 디즈니씨는 바다와 모험을 테마로 한 파크입니다.</p>
-  <p>DPA(디즈니 프리미어 액세스)는 인기 어트랙션이나 공연을 유료로 지정된 시간에 이용할 수 있는 서비스입니다.</p>
-  <p>입장권과 DPA는 별도 구매이며 날짜와 상품에 따라 가격이 달라집니다.</p>
-  <p class="small">2027년 운영 및 가격은 추후 공식 홈페이지에서 확인합니다.</p>
- </div>
- <label>희망 파크</label>
- <label class="option"><input type="radio" name="disney_park" value="디즈니랜드"> 디즈니랜드</label>
- <label class="option"><input type="radio" name="disney_park" value="디즈니씨"> 디즈니씨</label>
- <label class="option"><input type="radio" name="disney_park" value="상관없음"> 상관없음</label>
- <label>희망 방문 방식</label>
- <label class="option"><input type="radio" name="disney_plan" value="첫날 오후"> 첫날 오후 입장</label>
- <label class="option"><input type="radio" name="disney_plan" value="둘째날 오픈런"> 둘째 날 오픈런</label>
- <label class="option"><input type="radio" name="disney_plan" value="상관없음"> 상관없음</label>
+ <p>도쿄 디즈니 리조트에 방문하고 싶나요?</p>
+ <label class="choice"><input type="radio" name="disney" value="희망" required> 네! 방문하고 싶어요.</label>
+ <label class="choice"><input type="radio" name="disney" value="미정"> 아직 잘 모르겠어요.</label>
+ <label class="choice"><input type="radio" name="disney" value="불희망"> 방문하지 않아도 괜찮아요.</label>
+ <div class="note">방문 희망을 선택한 경우에만 디즈니랜드·디즈니씨 안내와 DPA 예산 페이지가 열립니다.</div>
 </section>
 
-<section class="card">
- <h2>♨️ 6. 시즈오카와 후지산 숙박</h2>
- <div class="notice">
-  <strong>숙소에서 쉬어도 괜찮습니다!</strong>
-  <p>힘든 일정이 있으면 숙소에서 자유롭게 휴식할 수 있습니다.</p>
-  <p>다른 일행이 관광하는 동안 숙소에 머물러도 괜찮습니다.</p>
-  <p>원한다면 도보로 갈 수 있는 주변 온천이나 관광지를 개별 방문할 수도 있습니다.</p>
-  <p>주변 관광 정보는 숙소 선정 후 안내할 예정입니다.</p>
+<!-- 6 파크 -->
+<section class="page" data-page="6">
+ <h2>🎠 6. 디즈니 파크 선택</h2>
+ <p>두 파크의 분위기가 달라요. 원하는 곳을 골라주세요.</p>
+ <div class="place">
+  <div style="font-size:42px">🏰✨</div>
+  <b>도쿄 디즈니랜드</b>
+  <p>신데렐라 성, 동화 속 세계, 클래식 디즈니 캐릭터와 가족형 어트랙션이 중심입니다.</p>
+  <p>동화 같은 분위기와 익숙한 디즈니 캐릭터를 좋아한다면 추천!</p>
+  <label class="choice"><input type="radio" name="disney_park" value="디즈니랜드" required> 디즈니랜드 선택</label>
  </div>
+ <div class="place">
+  <div style="font-size:42px">🌊🚢</div>
+  <b>도쿄 디즈니씨</b>
+  <p>바다와 항구, 모험을 테마로 한 독특한 분위기의 파크입니다.</p>
+  <p>풍경과 테마 구역, 모험적인 분위기를 좋아한다면 추천!</p>
+  <label class="choice"><input type="radio" name="disney_park" value="디즈니씨"> 디즈니씨 선택</label>
+ </div>
+ <label class="choice"><input type="radio" name="disney_park" value="상관없음"> 어느 쪽이든 상관없어요.</label>
+ <label>방문 희망 방식</label>
+ <label class="choice"><input type="radio" name="disney_plan" value="첫날 오후"> 첫날 오후 입장</label>
+ <label class="choice"><input type="radio" name="disney_plan" value="둘째날 오픈런"> 둘째 날 오픈런</label>
+ <label class="choice"><input type="radio" name="disney_plan" value="상관없음"> 상관없음</label>
+</section>
 
+<!-- 7 DPA -->
+<section class="page" data-page="7">
+ <h2>🎟️ 7. DPA와 디즈니 추가 예산</h2>
+ <div class="note">
+  <b>DPA란?</b>
+  <p>Disney Premier Access의 약자입니다.</p>
+  <p>인기 어트랙션이나 일부 공연을 지정된 시간에 이용할 수 있도록 별도로 구매하는 유료 서비스입니다.</p>
+  <p>입장권과 별도이며 모든 시설이 DPA 대상인 것은 아닙니다.</p>
+ </div>
+ <h3>예상 추가 지출 참고</h3>
+ <div class="place">
+  <p>과거 가격을 참고한 예시이며 2027년 실제 가격이 아닙니다.</p>
+  <p>어트랙션 1회당 약 1,000~2,500엔 수준의 상품 사례가 있었습니다.</p>
+  <p class="small">상품, 날짜, 운영 정책에 따라 달라질 수 있으므로 방문 전 공식 앱에서 확인해야 합니다.</p>
+ </div>
+ <h3>DPA 구매 의향</h3>
+ <label class="choice"><input type="radio" name="dpa" value="필요하면 구매" required> 인기 시설이라면 구매할 의향 있어요.</label>
+ <label class="choice"><input type="radio" name="dpa" value="1개 정도 구매"> 1개 정도만 구매하고 싶어요.</label>
+ <label class="choice"><input type="radio" name="dpa" value="구매하지 않음"> 구매하지 않고 일반 대기할게요.</label>
+ <h3>1인당 DPA 추가 예산</h3>
+ <select name="dpa_budget" required>
+  <option value="">선택해주세요</option>
+  <option>0엔 (구매 안 함)</option>
+  <option>1,500엔 이하</option>
+  <option>3,000엔 이하</option>
+  <option>5,000엔 이하</option>
+  <option>7,000엔 이하</option>
+  <option>10,000엔 이하</option>
+  <option>상관없음</option>
+ </select>
+</section>
+
+<!-- 8 숙박 -->
+<section class="page" data-page="8">
+ <h2>♨️ 8. 시즈오카와 후지산 숙박</h2>
+ <div class="note">
+  <b>숙소에서 쉬어도 괜찮습니다!</b>
+  <p>힘든 일정이 있으면 숙소에서 휴식할 수 있습니다. 다른 일행이 관광하는 동안 숙소에 머물러도 괜찮아요.</p>
+  <p>원한다면 도보로 갈 수 있는 주변 온천이나 관광지를 개별 방문할 수도 있습니다. 주변 정보는 숙소 선정 후 안내합니다.</p>
+ </div>
  <h3>희망 숙박 형태</h3>
- <label class="option"><input type="radio" name="stay_type" value="료칸 2박"> 료칸 2박 (같은 료칸 연박)</label>
- <label class="option"><input type="radio" name="stay_type" value="료칸1박+호텔1박"> 료칸 1박 + 호텔 1박</label>
- <label class="option"><input type="radio" name="stay_type" value="기타"> 기타</label>
+ <label class="choice"><input type="radio" name="stay_type" value="료칸 2박" required> 료칸 2박 (동일 료칸 연박)</label>
+ <label class="choice"><input type="radio" name="stay_type" value="료칸1박+호텔1박"> 료칸 1박 + 호텔 1박</label>
+ <label class="choice"><input type="radio" name="stay_type" value="기타"> 기타</label>
  <label>기타 의견</label>
  <textarea name="stay_other"></textarea>
 
  <h3>숙소에서 중요한 요소 (복수 선택)</h3>
- <div id="stayFeatures"></div>
-
- <div class="notice">
-  <strong>🍱 료칸 식사 안내</strong>
-  <p>이번 여행에서 예약하는 료칸은 조식과 석식 가이세키가 포함된 곳으로 알아볼 예정입니다.</p>
-  <p>조식은 밥, 생선구이, 계란, 된장국 등 일본식 아침 식사입니다.</p>
-  <p>가이세키는 계절 식재료로 구성된 전채, 회, 구이, 조림 등의 코스 요리입니다.</p>
-  <p><strong>저녁 식사까지 료칸에서 즐기는 것이 기본 일정이므로 외부 식당에서 저녁을 먹는 일정은 고려하지 않습니다.</strong></p>
+ <div id="features"></div>
+ <div class="note">
+  <b>🍱 료칸 식사 안내</b>
+  <p>예약할 료칸은 조식과 석식 가이세키가 포함된 곳으로 알아볼 예정입니다.</p>
+  <p>조식은 밥, 생선구이, 계란, 된장국 등의 일본식 아침 식사입니다.</p>
+  <p>가이세키는 계절 식재료를 사용한 전채, 회, 구이, 조림 등의 코스 요리입니다.</p>
+  <b>저녁 식사는 료칸에서 즐기는 것이 기본 일정입니다.</b>
  </div>
-
  <h3>숙박 예산 (1인 기준, 식사 포함)</h3>
- <label>1박 기준 숙박비 상한</label>
+ <label>1박 기준 상한</label>
  <select name="budget_night">
-  <option value="">선택해주세요</option>
-  <option>20만원</option><option>30만원</option>
-  <option>40만원</option><option>50만원</option><option>60만원</option>
+  <option value="">선택</option>
+  <option>20만원</option><option>30만원</option><option>40만원</option><option>50만원</option><option>60만원</option>
  </select>
- <label>2박 전체 숙박비 상한</label>
+ <label>2박 전체 상한</label>
  <select name="budget_total">
-  <option value="">선택해주세요</option>
-  <option>20만원</option><option>30만원</option>
-  <option>40만원</option><option>50만원</option>
-  <option>60만원</option><option>80만원</option>
-  <option>100만원</option><option>120만원</option>
+  <option value="">선택</option>
+  <option>20만원</option><option>30만원</option><option>40만원</option><option>50만원</option><option>60만원</option><option>80만원</option><option>100만원</option><option>120만원</option>
  </select>
-
  <h3>객실 형태</h3>
- <label class="option"><input type="radio" name="room" value="침대 있는 서양식"> 침대가 있는 서양식 객실</label>
- <label class="option"><input type="radio" name="room" value="다다미 일본식"> 다다미 일본식 객실</label>
- <label class="option"><input type="radio" name="room" value="상관없음"> 상관없음</label>
-
- <h3>온천 이용 선호</h3>
- <label class="option"><input type="radio" name="bath" value="대욕장"> 대욕장 가능</label>
- <label class="option"><input type="radio" name="bath" value="객실 전용 노천탕"> 객실 전용 노천탕 선호</label>
- <label class="option"><input type="radio" name="bath" value="둘 다"> 둘 다 좋음</label>
- <label class="option"><input type="radio" name="bath" value="관심 없음"> 관심 없음</label>
-
+ <label class="choice"><input type="radio" name="room" value="침대 있는 서양식"> 침대 있는 서양식</label>
+ <label class="choice"><input type="radio" name="room" value="다다미 일본식"> 다다미 일본식</label>
+ <label class="choice"><input type="radio" name="room" value="상관없음"> 상관없음</label>
+ <h3>온천 선호</h3>
+ <label class="choice"><input type="radio" name="bath" value="대욕장"> 대욕장 가능</label>
+ <label class="choice"><input type="radio" name="bath" value="객실 전용 노천탕"> 객실 전용 노천탕 선호</label>
+ <label class="choice"><input type="radio" name="bath" value="둘 다"> 둘 다</label>
+ <label class="choice"><input type="radio" name="bath" value="관심 없음"> 관심 없음</label>
  <h3>걷기와 일정 강도</h3>
- <label class="option"><input type="radio" name="pace" value="많이 걷기 가능"> 많이 걷는 일정도 가능</label>
- <label class="option"><input type="radio" name="pace" value="중간 휴식 필요"> 중간중간 휴식 필요</label>
- <label class="option"><input type="radio" name="pace" value="숙소 휴식 중요"> 숙소에서 쉬는 시간이 중요</label>
- <label class="option"><input type="radio" name="pace" value="개별 휴식"> 힘든 일정은 개별 휴식 희망</label>
-
- <label>음식 관련 주의사항 (알레르기, 못 먹는 음식 등)</label>
- <textarea name="food" placeholder="식사 준비에 필요한 내용만 적어주세요. 특별한 제한이 없다면 '없음'이라고 적어주세요."></textarea>
-
+ <label class="choice"><input type="radio" name="pace" value="많이 걷기 가능"> 많이 걷기 가능</label>
+ <label class="choice"><input type="radio" name="pace" value="중간 휴식 필요"> 중간 휴식 필요</label>
+ <label class="choice"><input type="radio" name="pace" value="숙소 휴식 중요"> 숙소 휴식 중요</label>
+ <label class="choice"><input type="radio" name="pace" value="개별 휴식"> 힘든 일정은 개별 휴식</label>
+ <label>음식 주의사항</label>
+ <textarea name="food" placeholder="알레르기, 못 먹는 음식 등 식사 준비에 필요한 내용"></textarea>
  <label>시즈오카에서 가고 싶은 곳</label>
- <textarea name="shizuoka_places" placeholder="아직 모른다면 비워두셔도 됩니다."></textarea>
+ <textarea name="shizuoka_places"></textarea>
 </section>
 
-<section class="card">
- <h2>💌 7. 마지막 의견</h2>
+<!-- 9 마지막 -->
+<section class="page" data-page="9">
+ <h2>💌 9. 마지막 의견</h2>
  <label>여행 준비에 참고할 추가 의견</label>
  <textarea name="final_comment"></textarea>
- <p class="small">설문에 작성하지 않은 추가 요청은 일정 확정 후 반영하기 어렵습니다.</p>
+ <div class="note">
+  <b>제출 전 확인해주세요!</b>
+  <p>설문에 작성한 내용을 기준으로 일정을 검토합니다. 최종 일정은 총괄자가 결정합니다.</p>
+ </div>
+ <h3>응답 확인</h3>
+ <div id="review" class="review"></div>
+ <label class="choice"><input type="checkbox" id="confirm" required> 작성한 내용이 맞는지 확인했습니다.</label>
+ <button type="submit" class="primary">설문 제출하기 🐾</button>
+ <p class="small">현재는 화면 제작 단계입니다. 제출 데이터는 아직 서버나 Google Sheets에 저장되지 않습니다.</p>
 </section>
 
-<button type="submit" class="primary">설문 제출하기</button>
 </form>
 
-<section id="ending" class="card hidden" style="text-align:center">
- <div style="font-size:55px">🐱 🕶️</div>
- <h2>설문 완료! 모두 수고하셨습니다!!</h2>
- <p>그런데 말입니다…</p>
- <h2>이제부터는 총괄자 마음대로 갑니다!! 😼</h2>
- <p>여러분의 소중한 의견은 잘 받았습니다.</p>
- <p>하지만 모든 의견이 반영된다는 보장은 없습니다.</p>
- <p><strong>수고하셨습니다! 일본에서 만나요! 🇯🇵</strong></p>
+<section id="ending" class="page">
+ <div style="font-size:65px;text-align:center">🐱😎</div>
+ <h2 style="text-align:center">설문 완료! 모두 수고하셨습니다!!</h2>
+ <div class="note">
+  <h2>그런데 말입니다…</h2>
+  <h2>이제부터는 총괄자 마음대로 갑니다!!</h2>
+  <p>여러분의 소중한 의견은 잘 받았습니다.</p>
+  <p>하지만 모든 의견이 반영된다는 보장은 없습니다.</p>
+ </div>
+ <h2 style="text-align:center">일본에서 만나요! 🇯🇵</h2>
 </section>
-
 </main>
-<footer>2027 JAPAN TRAVEL · 함께 떠나는 일본 여행</footer>
+<footer>2027 JAPAN TRAVEL · Travel Diary 🌸</footer>
 
 <script>
-const interests=[
-"치이카와 파크","치이카와 라멘집","애니메이션·캐릭터 쇼핑",
-"일반 쇼핑","일본 음식·맛집","일반 관광",
-"온천·휴식","축제·이벤트·팝업·전시"
-];
+const pageNames=["안내","정보","기간","일정","관심","디즈니","파크","DPA","숙박","마무리"];
+let current=0;
+const form=document.getElementById("survey");
+const pages=[...document.querySelectorAll(".page[data-page]")];
+
+const interests=["치이카와 파크","치이카와 라멘집","애니메이션·캐릭터 쇼핑","일반 쇼핑","일본 음식·맛집","일반 관광","온천·휴식","축제·이벤트·팝업·전시"];
 document.getElementById("interestList").innerHTML=interests.map((x,i)=>`
-<div class="priority">
-<strong>${x}</strong>
-<select name="interest_${i}">
-<option value="관심 없음">관심 없음</option>
-<option value="1순위">꼭 가고 싶음 (1순위)</option>
-<option value="2순위">시간 되면 가고 싶음 (2순위)</option>
+<div class="place"><b>${x}</b><select name="interest_${i}">
+<option>관심 없음</option><option>1순위 - 꼭 가고 싶음</option><option>2순위 - 시간 되면</option>
 </select></div>`).join("");
 
 const regions=["도쿄","시즈오카","후지산·가와구치코","기타 이동 경로","지역 상관없음"];
 document.getElementById("regions").innerHTML=regions.map(x=>`
-<label class="option"><input type="checkbox" name="regions" value="${x}">${x}</label>`).join("");
+<label class="choice"><input type="checkbox" name="regions" value="${x}">${x}</label>`).join("");
 
 const features=["온천·대욕장","객실 전용 노천탕","식사","후지산 전망","침대가 있는 객실","객실 크기·편의시설","기타"];
-document.getElementById("stayFeatures").innerHTML=features.map(x=>`
-<label class="option"><input type="checkbox" name="features" value="${x}">${x}</label>`).join("");
+document.getElementById("features").innerHTML=features.map(x=>`
+<label class="choice"><input type="checkbox" name="features" value="${x}">${x}</label>`).join("");
 
-function startSurvey(){
- document.getElementById("warning").classList.add("hidden");
- document.getElementById("survey").classList.remove("hidden");
- window.scrollTo(0,0);
+const steps=document.getElementById("steps");
+function buildSteps(){
+ steps.innerHTML=pageNames.map((n,i)=>`<div class="step" id="step${i}"><span>${i}</span>${n}</div>`).join("");
 }
-document.getElementById("survey").addEventListener("submit",function(e){
+buildSteps();
+
+function start(){
+ document.querySelector('[data-page="0"]').classList.remove("active");
+ document.getElementById("progress").classList.remove("hidden");
+ current=1;show();
+}
+function show(){
+ pages.forEach(p=>p.classList.toggle("active",Number(p.dataset.page)===current));
+ document.querySelectorAll(".step").forEach((s,i)=>{
+  s.classList.toggle("active",i===current);
+  s.classList.toggle("done",i<current);
+ });
+ document.getElementById("bar").style.width=(current/9*100)+"%";
+ document.getElementById("progress").classList.toggle("hidden",current===0);
+ if(current===9)makeReview();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function validate(){
+ const p=pages.find(x=>Number(x.dataset.page)===current);
+ const required=[...p.querySelectorAll("[required]")];
+ for(const el of required){
+  if(el.type==="radio"){
+   if(!p.querySelector(`[name="${el.name}"]:checked`)){
+    alert("필수 항목을 선택해주세요.");return false;
+   }
+  }else if(el.type==="checkbox"){
+   if(!el.checked){alert("확인 항목에 체크해주세요.");return false;}
+  }else if(!el.value.trim()){
+   alert("필수 항목을 작성해주세요.");el.focus();return false;
+  }
+ }
+ return true;
+}
+function next(){
+ if(!validate())return;
+ if(current===5){
+  const d=form.querySelector('[name="disney"]:checked').value;
+  current=d==="희망"?6:8;
+ }else if(current===6){current=7}
+ else if(current===7){current=8}
+ else current++;
+ show();
+}
+function prev(){
+ if(current===8){
+  const d=form.querySelector('[name="disney"]:checked')?.value;
+  current=d==="희망"?7:5;
+ }else if(current===7)current=6;
+ else if(current===6)current=5;
+ else current--;
+ show();
+}
+function makeReview(){
+ const data=new FormData(form);
+ const name=data.get("name")||"";
+ const duration=data.get("duration")||"";
+ const disney=data.get("disney")||"";
+ const park=data.get("disney_park")||"미참여";
+ const stay=data.get("stay_type")||"";
+ document.getElementById("review").innerHTML=
+ `<b>이름:</b> ${safe(name)}<br><b>여행 기간:</b> ${safe(duration)}<br><b>디즈니:</b> ${safe(disney)}<br><b>선택 파크:</b> ${safe(park)}<br><b>숙박:</b> ${safe(stay)}`;
+}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+form.addEventListener("submit",e=>{
  e.preventDefault();
- alert("현재 화면 구성 단계입니다. 응답 저장 기능은 다음 단계에서 연결합니다.");
+ if(!validate())return;
+ form.classList.add("hidden");
+ document.getElementById("progress").classList.add("hidden");
+ document.getElementById("ending").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 });
+</script>
+
+<div id="navigation" class="btnrow" style="max-width:620px;margin:0 auto 25px;padding:0 15px">
+ <button type="button" class="btn back" id="prev" onclick="prev()">← 이전</button>
+ <button type="button" class="btn next" id="next" onclick="next()">다음 →</button>
+</div>
+<script>
+const oldShow=show;
+show=function(){
+ oldShow();
+ document.getElementById("navigation").classList.toggle("hidden",current===0||current===9);
+ document.getElementById("prev").style.visibility=current===1?"hidden":"visible";
+ document.getElementById("next").textContent=current===9?"제출 화면":"다음 →";
+};
 </script>
 </body>
 </html>
