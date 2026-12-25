@@ -271,4 +271,35 @@ document.addEventListener('click',function(event){
 },true);
 document.addEventListener('keydown',function(event){if(event.key==='Escape')closeImageModal()});
 
-renderNav();showDay(1);loadComments();</script></body></html>
+renderNav();showDay(1);loadComments();</script>
+<script>
+
+  // 최초 접속 시 페이지 최상단에서 시작
+
+  if ('scrollRestoration' in history) {
+
+    history.scrollRestoration = 'manual';
+
+  }
+
+  window.addEventListener('load', function () {
+
+    window.scrollTo(0, 0);
+
+    setTimeout(function () {
+
+      window.scrollTo(0, 0);
+
+    }, 300);
+
+    setTimeout(function () {
+
+      window.scrollTo(0, 0);
+
+    }, 1000);
+
+  });
+
+</script>
+
+</body></html>
