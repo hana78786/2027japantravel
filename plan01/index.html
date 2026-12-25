@@ -91,6 +91,119 @@ body{background:linear-gradient(180deg,#eaf3f5 0,#f8f8f2 560px,#f6f4ed 100%);col
 .photo.no-image img{display:none;}
 .photo.no-image>b,.photo.no-image>small{position:relative;z-index:1;}
 .photo.no-image{background:linear-gradient(135deg,#ffe3a6,#bde9df 55%,#b9d9f5);}
+
+/* CHRISTMAS EDITION · evergreen, cranberry, ivory and gold */
+:root{--ink:#243d32;--green:#286447;--mint:#edf4e9;--cream:#fffaf0;--line:#e4d9c8;--gold:#c9a15b}
+body{background:radial-gradient(circle at 8% 8%,#e7efe5 0,transparent 24%),linear-gradient(180deg,#f4f1e7 0,#fbfaf5 52%,#f1eee4 100%);color:#293d32}
+.wrap{background:#fffdf7}
+.hero{background:radial-gradient(ellipse at 50% 110%,#54765d 0,transparent 55%),linear-gradient(145deg,#102f27 0%,#1d4937 55%,#315d48 100%)}
+.hero:before{background:radial-gradient(circle at 12% 20%,#fff8d922 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#fff8d922 0 2px,transparent 3px),radial-gradient(circle at 68% 78%,#fff8d922 0 2px,transparent 3px),radial-gradient(ellipse at 50% 100%,#d6b87533 0,transparent 45%),linear-gradient(150deg,transparent 48%,#f5e9cf18 48.2%,transparent 49%)}
+.hero:after{content:"✦  ❄  ✧  ❄  ✦";color:#f5e8c9;letter-spacing:10px}
+.eyebrow{color:#e8d9b8}.hero h1{color:#fffaf0;text-shadow:0 3px 16px #071c13aa}.hero p{color:#f3ead8}
+.selector{background:linear-gradient(180deg,#fffdf7,#f5f5ec)}
+.selector h2,.day h2{color:#244a36}
+.choice{border-color:#e5d8c5;background:#fffdf7;box-shadow:0 5px 0 #eee5d6}
+.choice.active{border-color:#397a56;background:#f0f6ed;box-shadow:0 5px 0 #d6e5d5}
+.daynav{background:#fffdf3f2;border-color:#e7ddca}
+.daynav button{background:#f2eadb;color:#655337;box-shadow:inset 0 -2px 0 #e5d7bc}
+.daynav button.active{background:linear-gradient(135deg,#245d3e,#397b53);box-shadow:0 3px 0 #19452e}
+.content{background:linear-gradient(180deg,#fffdf7,#fbfaf4)}
+.kicker{color:#a34a43}.card,.accordion{border-color:#e6ddce;background:#fffefa}
+.card h3{color:#315b40}.price{color:#a94740}.tag{background:#f7e9df;color:#91463f}
+.photo{background:linear-gradient(140deg,#e8eee3,#d8e5d8 58%,#f0e5cf);border-color:#a8bba5;color:#315641}
+.photo.dark{background:linear-gradient(140deg,#e2eadf,#c7d9c8)}
+.timeline{border-left-color:#c6d8c3}.step:before{background:#b84e48;border-color:#f7e9df}
+.detail,.comment{background:#f3f6ed;border-color:#d9e4d3}
+.btn,.day-controls button.next{background:linear-gradient(135deg,#245d3e,#397b53);box-shadow:0 3px 0 #19452e}
+.day-controls button{background:#f5ead8;color:#76543b;box-shadow:0 3px 0 #e6d8c0}
+.footer{background:linear-gradient(120deg,#102f27,#245d3e);color:#f6efdf}
+/* Click-to-enlarge is intentionally limited to compact multi-column photo groups. */
+.choice-row .photo.has-image,.photo3 .photo.has-image,.split .photo.has-image{cursor:zoom-in}
+.choice-row .photo.has-image:after,.photo3 .photo.has-image:after,.split .photo.has-image:after{content:"확대 보기 ⤢";position:absolute;right:7px;bottom:7px;z-index:2;padding:3px 7px;border-radius:99px;background:#173c2dcc;color:#fff;font-size:10px;letter-spacing:0;opacity:.92}
+.image-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:#101b16e8;backdrop-filter:blur(5px)}
+.image-modal.open{display:flex}
+.image-modal img{display:block;max-width:min(94vw,1200px);max-height:86vh;object-fit:contain;border:3px solid #f4e8cb;border-radius:16px;box-shadow:0 20px 70px #0008;cursor:zoom-out}
+.image-modal .modal-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border:1px solid #f4e8cb88;border-radius:50%;background:#214b36;color:#fff8e8;font-size:27px;line-height:1;cursor:pointer}
+.image-modal .modal-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#f8efdc;font-size:12px}
+@media(max-width:520px){.image-modal{padding:12px}.image-modal img{max-width:96vw;max-height:82vh;border-radius:10px}}
+
+
+/* CHRISTMAS FESTIVE REDESIGN · cranberry, evergreen, candlelight and snowfall */
+:root{
+  --ink:#26382d;--green:#1f5638;--mint:#edf2e8;--cream:#fff9ed;
+  --line:#e8d9c8;--gold:#d6ad63;--cranberry:#a8323d;--cranberry-dark:#7e202d;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 7%,#dce9dc 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 16%,#e8d6bd 0 2px,transparent 3px),
+    linear-gradient(180deg,#e8eee4 0,#f7f2e8 460px,#f4efe5 100%);
+  color:#293a2e;
+}
+.wrap{background:#fffaf0;box-shadow:0 12px 50px #183b2926;border-inline:1px solid #e7dccb}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,#477957 0,transparent 48%),
+    radial-gradient(circle at 8% 18%,#ffffff55 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 31%,#ffffff66 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 68% 72%,#ffffff55 0 1px,transparent 2px),
+    linear-gradient(145deg,#102f22 0%,#17452f 48%,#285b3d 100%);
+  border-bottom:7px solid #a8323d;
+  box-shadow:inset 0 -18px 35px #071d1460;
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.8;
+  background:
+    radial-gradient(ellipse at 10% 0%,#e2c98728 0 2px,transparent 3px),
+    radial-gradient(ellipse at 90% 0%,#e2c98728 0 2px,transparent 3px),
+    repeating-linear-gradient(115deg,transparent 0 70px,#ffffff08 71px 72px,transparent 73px 140px);
+}
+.hero:after{content:"❄  ✦  🎄  ✦  ❄";color:#f5e7c5;letter-spacing:8px;font-size:18px;text-shadow:0 2px 8px #071d14;margin-top:19px}
+.eyebrow{display:inline-block;color:#f1d99e;border:1px solid #d9bd7b88;border-radius:99px;padding:5px 13px;background:#0b2a1d55;letter-spacing:.2em}
+.hero h1{color:#fffaf0;text-shadow:0 3px 0 #7e202d,0 7px 18px #061c12;letter-spacing:-.055em}
+.hero h1:before{content:"✦  ";color:#e6c77e;font-size:.48em;vertical-align:middle}
+.hero h1:after{content:"  ✦";color:#e6c77e;font-size:.48em;vertical-align:middle}
+.hero p{color:#f7ead0}
+.hero-img.photo{border:3px solid #e4c77f;box-shadow:0 0 0 5px #ffffff18,0 15px 32px #061d16aa;border-radius:22px}
+.selector{position:relative;background:linear-gradient(180deg,#fffaf0,#f5f1e6);border-bottom:1px solid #e8d9c8}
+.selector:before{content:"✧  ❄  ✧  ❄  ✧";display:block;color:#b23a43;letter-spacing:10px;font-size:13px;margin:0 auto 12px}
+.selector h2{color:#1f5638}
+.selector h2:before{content:"🎄 ";font-size:.82em}
+.choice{background:#fffdf7;border:1.5px solid #e4d4bf;box-shadow:0 5px 0 #e9dfd0}
+.choice strong{color:#244a34}
+.choice.active{border:2px solid #2c7048;background:#f0f5e9;box-shadow:0 5px 0 #d4e1ce}
+.choice.active:after{content:"✦ 선택됨 ✦";display:block;margin-top:8px;color:#a8323d;font-size:10px;font-weight:800;letter-spacing:.08em}
+.daynav{background:#fff9edf2;border-color:#e7d9c6;box-shadow:0 4px 14px #45291b12}
+.daynav button{background:#eee8d9;color:#5e5140;box-shadow:inset 0 -2px 0 #dfd2bc}
+.daynav button.active{background:linear-gradient(135deg,#1e5939,#2d754b);color:#fff9ed;box-shadow:0 3px 0 #123d27;border:1px solid #d3b66e}
+.content{background:linear-gradient(180deg,#fffaf0,#fffdf8)}
+.kicker{color:#a8323d}
+.day h2{color:#1f5638}
+.day h2:before{content:"❄ ";color:#b23a43;font-size:.72em}
+.card,.accordion{background:#fffdf8;border:1px solid #e7d9c7;box-shadow:0 6px 18px #432d1b0d}
+.card h3{color:#24583a}
+.card h3:before{content:"✦ ";color:#b58b43;font-size:.8em}
+.price{color:#a8323d}
+.tag{background:#f6e7e2;color:#8e3039;border:1px solid #ebc9c1}
+.photo{background:linear-gradient(140deg,#e8eee2,#dce8d8 58%,#f2e5d0);border:1.5px dashed #a9b99f;color:#315641}
+.timeline{border-left-color:#b8cdb1}
+.step:before{background:#b33a43;border:3px solid #f8eee1;box-shadow:0 0 0 1px #d9b96f}
+.detail,.comment{background:#f3f5eb;border-color:#d9e2d0}
+.comment h3{color:#1f5638}
+.comment h3:before{content:"🎁 ";}
+.btn,.day-controls button.next{background:linear-gradient(135deg,#a8323d,#c34a4c);box-shadow:0 3px 0 #79232d;color:#fffaf0}
+.btn:hover,.day-controls button.next:hover{filter:brightness(1.07)}
+.day-controls{border-top:1px dashed #d8c6a8}
+.day-controls button{background:#eee8d9;color:#5f4b37;box-shadow:0 3px 0 #dfd2bc}
+.footer{background:linear-gradient(135deg,#102f22,#1d5637 65%,#7e202d);border-top:6px solid #d2ad66;color:#fff5df}
+.footer:before{content:"🎄  ✦  ❄  ✦  🎄";color:#f3dca5;letter-spacing:9px;font-size:18px}
+.footer strong{color:#fff5df;text-shadow:0 2px 0 #7e202d}
+.image-modal{background:#0b1d14ed}
+.image-modal img{border-color:#d8b96e}
+.image-modal .modal-close{background:#a8323d;border-color:#e6c77e}
+@media(max-width:520px){.hero{padding-top:28px}.hero h1:before,.hero h1:after{font-size:.36em}.choice.active:after{font-size:9px}}
+
 </style></head><body><main class="wrap">
 <header class="hero"><div class="eyebrow">FAMILY TRIP · FEBRUARY 2027</div><h1>2027년 2월<br/>일본여행</h1><p>도쿄에서 후지산, 시즈오카까지</p><div aria-label="후지산과 가와구치코 호수의 겨울 풍경 사진 자리" class="hero-img photo wide" role="img"><img alt="후지산과 가와구치코 호수의 겨울 풍경 사진 자리" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/hero.jpg"/><b>메인 사진 자리 · hero.jpg</b><small>ALT: 후지산과 가와구치코 호수의 겨울 풍경</small></div></header>
 <section class="selector"><h2>며칠 함께 여행할까요?</h2><div class="muted">참여하는 일정에 맞춰 선택해 주세요.</div><div class="choice-row"><button class="choice" id="shortChoice" onclick="chooseTrip(4)"><div aria-label="아사쿠사 센소지와 나카미세 거리 사진 자리" class="photo square" role="img"><img alt="아사쿠사 센소지와 나카미세 거리 사진 자리" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/cover-asakusa.jpg"/><b>도쿄 · 아사쿠사</b><small>ALT: 아사쿠사 센소지와 나카미세 거리</small></div><strong>3박 4일</strong><span>둘째 날부터 합류</span></button><button class="choice active" id="longChoice" onclick="chooseTrip(5)"><div aria-label="도쿄 긴자 거리 야경 사진 자리" class="photo square" role="img"><img alt="도쿄 긴자 거리 야경 사진 자리" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/cover-ginza.jpg"/><b>도쿄 · 긴자</b><small>ALT: 도쿄 긴자 거리의 저녁 풍경</small></div><strong>4박 5일</strong><span>첫날부터 함께</span></button></div><div class="muted" id="tripNote">4박 5일 일정 · DAY 1부터 시작</div><div aria-hidden="true" class="scrollcue">아래에서 여행 일정을 확인해요 <span class="arrow">⌄</span><span class="arrow">⌄</span></div></section>
@@ -108,6 +221,7 @@ body{background:linear-gradient(180deg,#eaf3f5 0,#f8f8f2 560px,#f6f4ed 100%);col
 <section class="day" data-day="5"><div class="kicker">SHIZUOKA · DEPARTURE</div><h2>DAY 5 · 다음에 또 만나요!</h2><div aria-label="후지산 시즈오카 지역의 맑은 겨울 풍경" class="photo wide" role="img"><img alt="후지산 시즈오카 지역의 맑은 겨울 풍경" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/5-1.jpg"/><b>5-1.jpg</b><small>ALT: 후지산과 시즈오카 지역의 겨울 풍경</small></div><div class="timeline"><div class="step"><b>료칸 조식</b><p>아침 식사 후 체크아웃</p></div><div class="step"><b>오전~오후 관광</b><p>후보 중 한 곳을 선택</p></div><div class="step"><b>후지산 시즈오카 공항</b><p>렌터카 반납 · 공항 체크인</p></div></div><div class="split"><div><div aria-label="미시마 스카이워크 전경" class="photo square" role="img"><img alt="미시마 스카이워크 전경" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/5-2.jpg"/><b>미시마 스카이워크</b><small>5-2.jpg</small></div><p class="muted">후지산 전망</p></div><div><div aria-label="고텐바 프리미엄 아울렛과 후지산" class="photo square" role="img"><img alt="고텐바 프리미엄 아울렛과 후지산" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/5-3.jpg"/><b>고텐바 아울렛</b><small>5-3.jpg</small></div><p class="muted">쇼핑과 식사</p></div></div><article class="card"><h3>시즈오카 공항 출발</h3><div class="price">19:00 출발</div><div aria-label="후지산 시즈오카 공항 터미널" class="photo wide" role="img"><img alt="후지산 시즈오카 공항 터미널" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.classList.add('no-image')" onload="this.parentElement.classList.add('has-image'); this.style.display='block'" src="img/5-4.jpg"/><b>5-4.jpg</b><small>ALT: 후지산 시즈오카 공항 터미널 외관</small></div><p>렌터카 반납 후 귀국 수속</p><p class="note">국제선 공항 도착 및 렌터카 반납 시각은 항공편과 업체 확인 후 확정.</p></article><div class="day-controls"><button onclick="showDay(4)">← 이전 날</button><button class="next" onclick="showDay(1)">처음으로 돌아가기 ↑</button></div></section>
 <div class="comment"><h3>💬 이 일정에 의견을 남겨주세요!</h3><p class="muted" id="commentPrompt">DAY 1 일정에 대한 질문이나 바꾸고 싶은 점을 적어주세요.</p><label for="nick">닉네임</label><input id="nick" placeholder="이름 또는 별명"/><label for="commentText">여행 의견</label><textarea id="commentText" placeholder="예: 첫날 저녁 메뉴를 다른 곳으로 바꾸면 좋겠어요."></textarea><button class="btn" id="sendComment" onclick="addComment()">의견 남기기</button><div class="note">의견은 모든 일정 페이지에서 함께 볼 수 있습니다. 작성 위치는 실제 여행 날짜와 지역으로 표시됩니다.</div><div class="comment-list" id="commentList"></div></div>
 </section><footer class="footer"><strong>즐거운 일본 여행!</strong><p>우리 모두 안전하고 즐겁게 다녀와요.</p></footer></main>
+<div class="image-modal" id="imageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="이미지 크게 보기"><button class="modal-close" type="button" aria-label="닫기" onclick="closeImageModal()">×</button><img id="imageModalImg" alt="" onclick="closeImageModal()"><div class="modal-hint">이미지를 다시 누르거나 바깥을 누르면 닫힙니다 · ESC</div></div>
 <script>const COMMENTS_API = 'https://script.google.com/macros/s/AKfycbwWzwzaQkQ8zHr6OYDa7iVdfnQZNXpXUheK_61MvHj4GfgmNc7lnhsXrW15pEo1hqH9/exec';
 let trip=5, day=1, comments=[], commentRequest=0;
 function chooseTrip(n){trip=n;day=1;document.getElementById('shortChoice').classList.toggle('active',n===4);document.getElementById('longChoice').classList.toggle('active',n===5);document.getElementById('tripNote').textContent=n===4?'3박 4일 일정 · DAY 1부터 시작':'4박 5일 일정 · DAY 1부터 시작';document.getElementById('lateArrival').classList.toggle('hidden',n!==4);document.getElementById('day2Meals').classList.toggle('hidden',n===4);document.getElementById('shortStayLodging').classList.toggle('hidden',n!==4);renderNav();showDay(1)}
@@ -133,4 +247,28 @@ function formatCommentDate(value){
   return raw;
 }
 function renderComments(){const list=document.getElementById('commentList');list.innerHTML='';comments.forEach(c=>{const d=document.createElement('div');d.className='comment-item';const b=document.createElement('b');b.textContent=`[${formatCommentDate(c.date)} ${c.area||''}] ${c.author||'익명'} 의견`;const p=document.createElement('p');p.textContent=c.content||'';const meta=document.createElement('div');meta.className='note';if(c.timestamp){const t=new Date(c.timestamp);if(!isNaN(t))meta.textContent=t.toLocaleString('ko-KR')}d.append(b,p,meta);list.appendChild(d)});if(comments.length===0){const empty=document.createElement('p');empty.className='note';empty.textContent='아직 등록된 의견이 없습니다.';list.appendChild(empty)}}
+
+function openImageModal(img){
+  const modal=document.getElementById('imageModal');
+  const large=document.getElementById('imageModalImg');
+  large.src=img.currentSrc||img.src;large.alt=img.alt||'확대 이미지';
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeImageModal(){
+  const modal=document.getElementById('imageModal');
+  if(!modal)return;
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  const large=document.getElementById('imageModalImg');large.removeAttribute('src');
+}
+document.addEventListener('click',function(event){
+  const img=event.target.closest('.choice-row .photo img,.photo3 .photo img,.split .photo img');
+  if(img && img.naturalWidth>0 && img.parentElement.classList.contains('has-image')){
+    event.preventDefault();event.stopPropagation();openImageModal(img);
+  }
+  if(event.target.id==='imageModal')closeImageModal();
+},true);
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeImageModal()});
+
 renderNav();showDay(1);loadComments();</script></body></html>
