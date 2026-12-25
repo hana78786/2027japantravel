@@ -118,8 +118,8 @@ body{background:radial-gradient(circle at 8% 8%,#e7efe5 0,transparent 24%),linea
 .day-controls button{background:#f5ead8;color:#76543b;box-shadow:0 3px 0 #e6d8c0}
 .footer{background:linear-gradient(120deg,#102f27,#245d3e);color:#f6efdf}
 /* Click-to-enlarge is intentionally limited to compact multi-column photo groups. */
-.choice-row .photo.has-image,.photo3 .photo.has-image,.split .photo.has-image{cursor:zoom-in}
-.choice-row .photo.has-image:after,.photo3 .photo.has-image:after,.split .photo.has-image:after{content:"확대 보기 ⤢";position:absolute;right:7px;bottom:7px;z-index:2;padding:3px 7px;border-radius:99px;background:#173c2dcc;color:#fff;font-size:10px;letter-spacing:0;opacity:.92}
+.photo3 .photo.has-image,.split .photo.has-image{cursor:zoom-in}
+.photo3 .photo.has-image:after,.split .photo.has-image:after{content:"확대 보기 ⤢";position:absolute;right:7px;bottom:7px;z-index:2;padding:3px 7px;border-radius:99px;background:#173c2dcc;color:#fff;font-size:10px;letter-spacing:0;opacity:.92}
 .image-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:#101b16e8;backdrop-filter:blur(5px)}
 .image-modal.open{display:flex}
 .image-modal img{display:block;max-width:min(94vw,1200px);max-height:86vh;object-fit:contain;border:3px solid #f4e8cb;border-radius:16px;box-shadow:0 20px 70px #0008;cursor:zoom-out}
@@ -263,7 +263,7 @@ function closeImageModal(){
   const large=document.getElementById('imageModalImg');large.removeAttribute('src');
 }
 document.addEventListener('click',function(event){
-  const img=event.target.closest('.choice-row .photo img,.photo3 .photo img,.split .photo img');
+  const img=event.target.closest('.photo3 .photo img,.split .photo img');
   if(img && img.naturalWidth>0 && img.parentElement.classList.contains('has-image')){
     event.preventDefault();event.stopPropagation();openImageModal(img);
   }
