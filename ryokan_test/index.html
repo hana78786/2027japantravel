@@ -240,7 +240,7 @@ $("submitBtn").addEventListener("click",async()=>{
  $("submitBtn").disabled=true;$("submitBtn").textContent="제출 중...";
  try{
   await fetch(GOOGLE_APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-  status.textContent="응답 제출 요청을 보냈어요. 구글시트에 저장됐는지 관리자 시트에서 확인해 주세요.";
+  status.textContent="전송 요청을 보냈어요. 잠시 후 구글시트의 숙소취향응답 탭에서 저장 여부를 확인해 주세요. 보이지 않으면 Apps Script 배포 버전과 액세스 권한을 확인해야 해요.";
  }catch(e){status.textContent="전송에 실패했어요. 인터넷 연결과 Apps Script 배포 주소를 확인해 주세요.";$("submitBtn").disabled=false;$("submitBtn").textContent="다시 제출하기";}
 });
 </script>
