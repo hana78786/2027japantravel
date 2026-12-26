@@ -151,6 +151,20 @@ input:focus{border-color:var(--red);box-shadow:0 0 0 3px #bd53671a}
     <div id="submitStatus" class="status hidden" role="status"></div>
     <button class="btn btn-secondary" id="restartBtn" style="width:100%;margin-top:12px">처음부터 다시하기</button>
   </section>
+
+  <section id="thankyou" class="panel hero hidden" aria-live="polite">
+    <div class="topline">THANK YOU FOR YOUR TIME</div>
+    <div class="hero-art" role="img" aria-label="후지산과 일본 료칸 풍경"></div>
+    <span class="hero-stamp">YOUR ANSWER HAS BEEN RECEIVED</span>
+    <h1>수고하셨습니다! 🌸</h1>
+    <p class="subtitle"><strong id="thankyouName"></strong>님의 소중한 의견을 보내주셔서 감사합니다.<br>여러분의 답변은 함께 떠나는 후지산 여행의 숙소를 정하는 데 활용됩니다.</p>
+    <div class="result-card" style="text-align:center;margin:22px 0">
+      <div style="font-size:28px;margin-bottom:8px">♨️　🏔️　🎆</div>
+      <strong>모두의 취향을 모아 최고의 료칸을 선택할게요.</strong>
+      <p class="notice" style="margin-bottom:0">설문 참여를 완료했습니다.</p>
+    </div>
+    <button class="btn btn-primary start-btn" id="thankyouRestartBtn">처음부터 하기</button>
+  </section>
   <div class="footer">FUJI · ONSEN · GOOD MEMORIES</div>
 </div></main>
 <script>
@@ -181,7 +195,7 @@ const labels=["중요하지 않다","중요하다","매우 중요하다"];
 const descriptions=["없어도 괜찮아요.","있으면 좋지만 필수는 아니에요.","가능하면 꼭 갖추고 싶어요."];
 let current=0, answers=Array(questions.length).fill(null), nickname="";
 const $=id=>document.getElementById(id);
-function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function show(id){["intro","quiz","result","thankyou"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
 function renderQuestion(){
  const q=questions[current], pct=Math.round((current+1)/questions.length*100);
  $("qCount").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / ${questions.length}`;
@@ -229,10 +243,16 @@ $("startBtn").addEventListener("click",()=>{nickname=$("nickname").value.trim();
 $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
 $("nextBtn").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;renderQuestion();}else makeResult();});
 $("restartBtn").addEventListener("click",()=>{current=0;answers=Array(questions.length).fill(null);show("intro");});
+$("thankyouRestartBtn").addEventListener("click",()=>{
+ current=0;answers=Array(questions.length).fill(null);nickname="";$("nickname").value="";
+ $("submitBtn").disabled=false;$("submitBtn").textContent="응답 제출하기";
+ $("submitStatus").classList.add("hidden");show("intro");
+});
 $("submitBtn").addEventListener("click",async()=>{
- const status=$("submitStatus");status.classList.remove("hidden");
+ const status=$("submitStatus");
  if(!GOOGLE_APPS_SCRIPT_URL.startsWith("https://script.google.com/")){
-  status.textContent="아직 구글시트 연결 주소가 설정되지 않았어요. Apps Script 웹 앱 주소를 HTML의 GOOGLE_APPS_SCRIPT_URL에 입력해 주세요.";
+  status.classList.remove("hidden");
+  status.textContent="구글시트 연결 주소를 확인해 주세요.";
   return;
  }
  const payload={nickname,submittedAt:new Date().toISOString(),answers:answers.map((v,i)=>({question:questions[i].text,category:questions[i].cat,score:v,answer:labels[v]})),categoryScores:{view:0,onsen:0,food:0,experience:0,comfort:0},hotelRanking:(window.currentHotelRanking||hotelMatches()).map((h,i)=>({rank:i+1,name:h.name,match:h.match,soldOut:h.soldOut}))};
@@ -240,8 +260,13 @@ $("submitBtn").addEventListener("click",async()=>{
  $("submitBtn").disabled=true;$("submitBtn").textContent="제출 중...";
  try{
   await fetch(GOOGLE_APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-  status.textContent="전송 요청을 보냈어요. 잠시 후 구글시트의 숙소취향응답 탭에서 저장 여부를 확인해 주세요. 보이지 않으면 Apps Script 배포 버전과 액세스 권한을 확인해야 해요.";
- }catch(e){status.textContent="전송에 실패했어요. 인터넷 연결과 Apps Script 배포 주소를 확인해 주세요.";$("submitBtn").disabled=false;$("submitBtn").textContent="다시 제출하기";}
+  $("thankyouName").textContent=nickname;
+  show("thankyou");
+ }catch(e){
+  status.classList.remove("hidden");
+  status.textContent="전송에 실패했어요. 인터넷 연결을 확인한 뒤 다시 제출해 주세요.";
+  $("submitBtn").disabled=false;$("submitBtn").textContent="다시 제출하기";
+ }
 });
 </script>
 </body>
