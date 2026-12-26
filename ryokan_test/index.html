@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24345d">
+<title>나의 료칸 취향 테스트 | MY RYOKAN TEST</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
+:root{
+ --navy:#26365d;--ink:#34344b;--red:#bd5367;--rose:#f7dfe2;--pink:#fff2f1;
+ --cream:#fffaf1;--gold:#c79b57;--blue:#dce9f3;--line:#ead8d5;--muted:#77758a;
+ --shadow:0 16px 40px rgba(47,52,86,.12)
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Gowun Dodum',sans-serif;background:
+ radial-gradient(ellipse at 12% 8%,#f9e1e6 0,transparent 28%),
+ radial-gradient(ellipse at 90% 20%,#dce8f2 0,transparent 28%),#f7f3ec}
+button,input{font:inherit}
+button{cursor:pointer}
+.page{min-height:100vh;padding:26px 16px 56px;position:relative;overflow:hidden}
+.page:before,.page:after{content:"❀　✿　❀";position:fixed;color:#d88e9e;opacity:.22;font-size:34px;pointer-events:none;z-index:0}
+.page:before{top:18px;left:10px}.page:after{bottom:18px;right:10px}
+.shell{max-width:760px;margin:auto;position:relative;z-index:1}
+.topline{text-align:center;color:var(--red);letter-spacing:.22em;font-size:12px;font-weight:bold}
+h1,h2,h3{font-family:'Nanum Myeongjo',serif;color:var(--navy)}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.3;margin:12px 0}
+.subtitle{text-align:center;color:var(--muted);line-height:1.7}
+.panel{background:rgba(255,250,241,.94);border:1px solid #eadbd5;border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:28px 24px 24px;text-align:center;position:relative}
+.hero-art{height:205px;border-radius:20px;margin:22px 0;background:
+ linear-gradient(180deg,rgba(35,52,91,.04),rgba(35,52,91,.12)),
+ url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85') center 55%/cover,
+ linear-gradient(135deg,#dce9f3,#f7dfe2)}
+.hero-stamp{display:inline-block;padding:7px 14px;border:1px solid #d8b9a3;border-radius:99px;color:#8d6c54;font-size:12px;letter-spacing:.08em}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 4px;font-size:12px;color:#5c5971}
+.category b{display:block;font-size:21px;margin-bottom:5px}
+.name-wrap{max-width:420px;margin:20px auto 0;text-align:left}
+label{display:block;font-weight:bold;margin-bottom:8px}
+input[type=text]{width:100%;padding:15px 16px;border:1px solid #d9c7c2;border-radius:13px;background:#fff;font-size:16px;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #bd53671a}
+.btn{border:0;border-radius:999px;padding:14px 24px;font-weight:bold;transition:.2s}
+.btn-primary{background:var(--red);color:white;box-shadow:0 7px 0 #8f3d50}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-secondary{background:#fff;border:1px solid #d9c7c2;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.start-btn{font-size:17px;min-width:220px;margin:12px auto}
+.hidden{display:none!important}
+.quiz-head{padding:22px 24px 12px}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:10px}
+.progress{height:8px;background:#eee3e1;border-radius:99px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#bd5367,#d9a0a8);transition:width .25s}
+.question{padding:10px 24px 28px}
+.tag{display:inline-block;background:#e6edf5;color:#425b7b;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:bold}
+.question h2{font-size:clamp(21px,5vw,28px);line-height:1.5;margin:15px 0}
+.question-desc{color:var(--muted);font-size:13px;margin:0 0 18px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1.5px solid #ead8d5;border-radius:16px;padding:15px 16px;color:var(--ink)}
+.option .radio{width:22px;height:22px;border:2px solid #bba6aa;border-radius:50%;flex:none;position:relative}
+.option strong{display:block;font-size:16px}
+.option small{display:block;color:var(--muted);margin-top:4px}
+.option.selected{border-color:var(--red);background:#fff0f1;box-shadow:0 0 0 2px #bd536715}
+.option.selected .radio{border-color:var(--red)}
+.option.selected .radio:after{content:"";position:absolute;inset:4px;background:var(--red);border-radius:50%}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.nav button{min-width:110px}
+.result{padding:26px}
+.result-title{text-align:center}
+.result-title h2{font-size:30px;margin:8px 0}
+.result-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:16px 0}
+.score-row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.score-name{width:118px;font-size:13px}
+.bar{height:10px;background:#eee8e7;border-radius:99px;flex:1;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#839bb7,#bd5367);border-radius:99px}
+.score-num{width:35px;text-align:right;font-weight:bold;color:var(--red)}
+.toplist{padding-left:22px;line-height:2}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+.footer{text-align:center;color:#8b8795;font-size:11px;margin-top:20px;letter-spacing:.08em}
+.status{margin-top:14px;padding:12px;border-radius:12px;background:#edf5ee;color:#42664b;font-size:13px}
+@media(max-width:560px){
+ .page{padding:14px 10px 36px}.hero{padding:22px 16px}.hero-art{height:165px}
+ .category-grid{grid-template-columns:repeat(3,1fr)}.category:last-child{grid-column:2}
+ .question{padding:10px 16px 22px}.quiz-head{padding:18px 16px 10px}
+ .result{padding:20px 16px}.score-name{width:100px}
+}
+</style>
+</head>
+<body>
+<main class="page"><div class="shell">
+  <section id="intro" class="panel hero">
+    <div class="topline">2027 JAPAN · FUJI RYOKAN SELECTION</div>
+    <div class="hero-art" role="img" aria-label="일본풍 여행 풍경"></div>
+    <span class="hero-stamp">MY RYOKAN TEST</span>
+    <h1>나의 숙소 취향은?</h1>
+    <p class="subtitle">후지산 여행에서 나에게 가장 중요한 것.<br>15개의 질문으로 나의 료칸 취향을 찾아보세요.</p>
+    <div class="category-grid">
+      <div class="category"><b>🏔️</b>후지산 전망</div>
+      <div class="category"><b>♨️</b>온천·휴식</div>
+      <div class="category"><b>🍱</b>식사·미식</div>
+      <div class="category"><b>🎆</b>특별한 경험</div>
+      <div class="category"><b>🛏️</b>객실·편의</div>
+    </div>
+    <div class="name-wrap">
+      <label for="nickname">이름 또는 별명</label>
+      <input id="nickname" type="text" maxlength="24" placeholder="예: 여행러, 후지산파">
+    </div>
+    <button class="btn btn-primary start-btn" id="startBtn">테스트 시작하기　→</button>
+    <p class="notice">응답은 숙소 선정과 여행 계획을 위한 목적으로만 사용됩니다.</p>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="quiz-head">
+      <div class="progress-row"><span id="qCount">QUESTION 01 / 15</span><span id="qPercent">7%</span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+    <div class="question">
+      <span class="tag" id="qCategory">후지산 전망</span>
+      <h2 id="qText"></h2>
+      <p class="question-desc">나에게 얼마나 중요한 조건인지 선택해 주세요.</p>
+      <div class="options" id="options"></div>
+      <div class="nav">
+        <button class="btn btn-secondary" id="prevBtn">← 이전</button>
+        <button class="btn btn-primary" id="nextBtn" disabled>다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="panel hidden result">
+    <div class="result-title">
+      <div class="topline">YOUR RYOKAN PROFILE</div>
+      <h2 id="resultHeading">나의 숙소 취향 분석</h2>
+      <p class="subtitle" id="resultSub"></p>
+    </div>
+    <div class="result-card">
+      <h3>당신에게 가장 잘 맞는 숙소는?!</h3>
+      <div id="hotelRanking"></div>
+      <p class="notice">응답 중요도와 숙소별 비교 조건을 결합한 참고용 적합도입니다. 우부야는 2027년 2월 21일 현재 만실입니다.</p>
+    </div>
+    <div class="result-card">
+      <h3>내가 중요하게 생각하는 조건</h3>
+      <div id="scores"></div>
+      <ol class="toplist" id="topItems"></ol>
+    </div>
+    <div class="result-card">
+      <h3>응답 요약</h3>
+      <p id="summaryText"></p>
+      <p class="notice">이 결과는 개인의 선호도 분석이며, 특정 숙소의 예약 가능 여부나 객실 품질을 보증하지 않습니다.</p>
+    </div>
+    <button class="btn btn-primary" id="submitBtn" style="width:100%">응답 제출하기</button>
+    <div id="submitStatus" class="status hidden" role="status"></div>
+    <button class="btn btn-secondary" id="restartBtn" style="width:100%;margin-top:12px">처음부터 다시하기</button>
+  </section>
+  <div class="footer">FUJI · ONSEN · GOOD MEMORIES</div>
+</div></main>
+<script>
+/*
+  Google Apps Script 웹 앱 배포 후 아래 주소를 입력하세요.
+  예: https://script.google.com/macros/s/배포ID/exec
+*/
+const GOOGLE_APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+const questions = [
+ {cat:"후지산 전망",key:"view",text:"아침에 일어나 객실 창문을 통해 후지산을 볼 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"후지산 전망",key:"view",text:"객실뿐 아니라 로비, 식당, 온천 등 숙소 곳곳에서 후지산을 감상할 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"후지산 전망",key:"view",text:"후지산이 가려지지 않고 탁 트인 파노라마 전망을 감상할 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"온천과 휴식",key:"onsen",text:"후지산을 바라보며 노천온천을 즐길 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"온천과 휴식",key:"onsen",text:"다른 투숙객과 분리된 전용 온천(대여탕)을 이용할 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"식사와 미식",key:"food",text:"숙박 중 제공되는 저녁 식사의 맛과 품질이 얼마나 중요한가요?"},
+ {cat:"식사와 미식",key:"food",text:"가이세키, 와규, 해산물 등 일본 현지의 특별한 요리를 경험하는 것이 얼마나 중요한가요?"},
+ {cat:"식사와 미식",key:"food",text:"뷔페처럼 다양한 음식을 자유롭게 골라 먹을 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"특별한 경험",key:"experience",text:"숙소에서 와인, 맥주 등 술을 추가 비용 없이 무제한으로 즐길 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"특별한 경험",key:"experience",text:"겨울 불꽃놀이를 숙소에서 편안하게 관람할 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"객실과 편의",key:"comfort",text:"객실과 공용 공간이 청결하게 관리되고 위생 상태가 좋은 것이 얼마나 중요한가요?"},
+ {cat:"객실과 편의",key:"comfort",text:"숙소의 고급스러운 분위기와 세심한 서비스가 얼마나 중요한가요?"},
+ {cat:"객실과 편의",key:"comfort",text:"넓은 객실, 편안한 침구와 충분한 휴식 공간이 얼마나 중요한가요?"},
+ {cat:"객실과 편의",key:"comfort",text:"성인 6명이 한 객실에서 함께 숙박할 수 있는 것이 얼마나 중요한가요?"},
+ {cat:"객실과 편의",key:"comfort",text:"숙소 내 이동과 시설 이용이 편리하고 불편함이 적은 것이 얼마나 중요한가요?"}
+];
+const labels=["중요하지 않다","중요하다","매우 중요하다"];
+const descriptions=["없어도 괜찮아요.","있으면 좋지만 필수는 아니에요.","가능하면 꼭 갖추고 싶어요."];
+let current=0, answers=Array(questions.length).fill(null), nickname="";
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current], pct=Math.round((current+1)/questions.length*100);
+ $("qCount").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / ${questions.length}`;
+ $("qPercent").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ $("qCategory").textContent=q.cat;$("qText").textContent=`Q${current+1}. ${q.text}`;
+ $("options").innerHTML="";
+ labels.forEach((label,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="option"+(answers[current]===i?" selected":"");
+  b.innerHTML=`<span class="radio"></span><span><strong>${label}</strong><small>${descriptions[i]}</small></span>`;
+  b.addEventListener("click",()=>{answers[current]=i;renderQuestion();});$("options").appendChild(b);
+ });
+ $("prevBtn").disabled=current===0;$("nextBtn").disabled=answers[current]===null;
+ $("nextBtn").textContent=current===questions.length-1?"결과 보기 →":"다음 →";
+}
+function hotelMatches(){
+ // 전망·불꽃놀이·전세탕·주류 점수는 사용자가 제공한 비교표를 반영.
+ // 식사 취향은 뷔페/일본식 코스라는 상품 유형에 대한 참고용 매칭 점수.
+ const hotels=[
+  {name:"우부야",soldOut:true,f:{room:10,onsite:10,fireworks:10,privateBath:0,drinks:9,japaneseMeal:7,buffet:5,luxury:9,neutral:7}},
+  {name:"후지 레이크 호텔",soldOut:false,f:{room:0,onsite:8,fireworks:9,privateBath:9,drinks:7,japaneseMeal:6,buffet:10,luxury:8,neutral:7}},
+  {name:"미후지엔",soldOut:false,f:{room:10,onsite:10,fireworks:10,privateBath:0,drinks:0,japaneseMeal:9,buffet:4,luxury:7,neutral:7}},
+  {name:"카네야마엔",soldOut:false,f:{room:7,onsite:10,fireworks:0,privateBath:0,drinks:10,japaneseMeal:10,buffet:4,luxury:10,neutral:7}}
+ ];
+ const map=[["room",0],["onsite",1],["room",2],["onsite",3],["privateBath",4],["neutral",5],["japaneseMeal",6],["buffet",7],["drinks",8],["fireworks",9],["neutral",10],["luxury",11],["neutral",12],["neutral",13],["neutral",14]];
+ return hotels.map(h=>{let sum=0,weight=0;map.forEach(([k,i])=>{const w=answers[i]??0;sum+=w*h.f[k];weight+=w*10;});return {...h,match:weight?Math.round(sum/weight*100):0};}).sort((a,b)=>b.match-a.match);
+}
+function makeResult(){
+ const sums={view:0,onsen:0,food:0,experience:0,comfort:0},counts={view:3,onsen:2,food:3,experience:2,comfort:5};
+ questions.forEach((q,i)=>sums[q.key]+=answers[i]??0);
+ const names={view:"후지산 전망",onsen:"온천과 휴식",food:"식사와 미식",experience:"특별한 경험",comfort:"객실과 편의"};
+ const entries=Object.keys(sums).map(k=>({key:k,name:names[k],score:sums[k],max:counts[k]*2,ratio:sums[k]/(counts[k]*2)})).sort((a,b)=>b.ratio-a.ratio);
+ $("resultHeading").textContent=`${nickname}님의 숙소 취향`;
+ $("resultSub").textContent="나에게 중요한 조건을 확인해 보세요.";
+ $("scores").innerHTML=entries.map(e=>`<div class="score-row"><div class="score-name">${e.name}</div><div class="bar"><span style="width:${Math.round(e.ratio*100)}%"></span></div><div class="score-num">${Math.round(e.ratio*100)}%</div></div>`).join("");
+ const top=questions.map((q,i)=>({text:q.text,score:answers[i],index:i})).sort((a,b)=>b.score-a.score).slice(0,3);
+ $("topItems").innerHTML=top.map(x=>`<li>${x.text} <b>(${labels[x.score]})</b></li>`).join("");
+ $("summaryText").textContent=`가장 중요하게 생각하는 영역은 '${entries[0].name}'입니다. 전체 15개 조건 중 ${answers.filter(x=>x===2).length}개를 '매우 중요하다'고 선택했어요.`;
+ const ranked=hotelMatches();
+ $("hotelRanking").innerHTML=`<div style="background:#fff0f1;border:1px solid #f0cbd1;border-radius:16px;padding:16px;margin-bottom:14px"><div style="color:var(--red);font-size:13px;font-weight:bold">당신에게 가장 잘 맞는 숙소는!</div><div style="font-family:'Nanum Myeongjo',serif;font-size:25px;font-weight:bold;color:var(--navy);margin:7px 0">1위. ${ranked[0].name}입니다!</div><b style="color:var(--red)">적합도 ${ranked[0].match}%</b>${ranked[0].soldOut?'<div style="margin-top:9px"><span style="display:inline-block;background:#bd5367;color:white;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:bold">현재 만실 · 취소 객실 대기 필요</span></div>':''}</div>`+
+ ranked.slice(1).map((h,i)=>`<div class="score-row" style="align-items:flex-start"><div class="score-name" style="width:34px;font-weight:bold">${i+2}위</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${h.name}</strong><b style="color:var(--red)">${h.match}%</b></div><div class="bar" style="margin:7px 0"><span style="width:${h.match}%"></span></div>${h.soldOut?'<span style="display:inline-block;background:#fff0f1;color:#b33d54;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:bold">현재 만실 · 취소 객실 대기 필요</span>':''}</div></div>`).join("");
+ window.currentHotelRanking=ranked;
+ show("result");
+}
+$("startBtn").addEventListener("click",()=>{nickname=$("nickname").value.trim();if(!nickname){alert("이름 또는 별명을 입력해 주세요.");$("nickname").focus();return;}current=0;show("quiz");renderQuestion();});
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;renderQuestion();}else makeResult();});
+$("restartBtn").addEventListener("click",()=>{current=0;answers=Array(questions.length).fill(null);show("intro");});
+$("submitBtn").addEventListener("click",async()=>{
+ const status=$("submitStatus");status.classList.remove("hidden");
+ if(!GOOGLE_APPS_SCRIPT_URL.startsWith("https://script.google.com/")){
+  status.textContent="아직 구글시트 연결 주소가 설정되지 않았어요. Apps Script 웹 앱 주소를 HTML의 GOOGLE_APPS_SCRIPT_URL에 입력해 주세요.";
+  return;
+ }
+ const payload={nickname,submittedAt:new Date().toISOString(),answers:answers.map((v,i)=>({question:questions[i].text,category:questions[i].cat,score:v,answer:labels[v]})),categoryScores:{view:0,onsen:0,food:0,experience:0,comfort:0},hotelRanking:(window.currentHotelRanking||hotelMatches()).map((h,i)=>({rank:i+1,name:h.name,match:h.match,soldOut:h.soldOut}))};
+ questions.forEach((q,i)=>payload.categoryScores[q.key]+=answers[i]);
+ $("submitBtn").disabled=true;$("submitBtn").textContent="제출 중...";
+ try{
+  await fetch(GOOGLE_APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+  status.textContent="응답 제출 요청을 보냈어요. 구글시트에 저장됐는지 관리자 시트에서 확인해 주세요.";
+ }catch(e){status.textContent="전송에 실패했어요. 인터넷 연결과 Apps Script 배포 주소를 확인해 주세요.";$("submitBtn").disabled=false;$("submitBtn").textContent="다시 제출하기";}
+});
+</script>
+</body>
+</html>
